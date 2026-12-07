@@ -194,5 +194,138 @@
       "kind": "shareholder letter",
       "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders%27_Letter_and_Results_Q4_FY26.pdf"
     }
-  ]
+  ],
+  "research": {
+    "as_of": "2026-12-07T22:37:43+05:30",
+    "state": {
+      "total": 201,
+      "screened": 114,
+      "states": {
+        "country_unconfirmed": 97,
+        "duplicate": 2,
+        "eligible": 12,
+        "irrelevant_or_low_information": 3
+      },
+      "eligible_mapped": 12,
+      "failed": 0,
+      "pending": 87
+    },
+    "phase": {
+      "screening": "In progress",
+      "mapping": "In progress",
+      "themes": "Pending",
+      "golden": "Pending"
+    },
+    "golden_count": 0,
+    "manual_labeled": 0,
+    "human_validation": "Pending",
+    "charts": {
+      "Service category": [
+        {
+          "label": "Unknown",
+          "records": 9,
+          "denominator": 12
+        },
+        {
+          "label": "appliance repair",
+          "records": 3,
+          "denominator": 12
+        }
+      ],
+      "Satisfaction": [
+        {
+          "label": "Negative",
+          "records": 10,
+          "denominator": 12
+        },
+        {
+          "label": "Unknown",
+          "records": 2,
+          "denominator": 12
+        }
+      ],
+      "Journey stage": [
+        {
+          "label": "Booking",
+          "records": 9,
+          "denominator": 12
+        },
+        {
+          "label": "Post-service",
+          "records": 8,
+          "denominator": 12
+        },
+        {
+          "label": "Delivery",
+          "records": 7,
+          "denominator": 12
+        },
+        {
+          "label": "Discovery",
+          "records": 7,
+          "denominator": 12
+        },
+        {
+          "label": "Selection",
+          "records": 5,
+          "denominator": 12
+        },
+        {
+          "label": "Requirement",
+          "records": 4,
+          "denominator": 12
+        },
+        {
+          "label": "Next requirement",
+          "records": 1,
+          "denominator": 12
+        }
+      ],
+      "Actual repeat": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ],
+      "90-day status": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ],
+      "Future intention": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ],
+      "Alternative provider": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ],
+      "Requirement trigger": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ],
+      "Category repeat": [
+        {
+          "label": "Unknown",
+          "records": 12,
+          "denominator": 12
+        }
+      ]
+    },
+    "cluster_sizes": [],
+    "synthesized_themes": 0,
+    "display_limit": "Public snapshot shows controlled aggregate labels. Evidence, validation forms and chat run locally."
+  }
 }

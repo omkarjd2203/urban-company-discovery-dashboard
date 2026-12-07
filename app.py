@@ -9,6 +9,13 @@ st.set_page_config(page_title="Urban Company | Discovery Engine", layout="wide")
 snapshot = Path(__file__).parent / "outputs/reports/dashboard_summary.json"
 
 st.title("AI-Powered Discovery Engine")
+if (Path(__file__).parent / "data/analysis/research.sqlite3").is_file():
+    from src.research_dashboard import render
+
+    st.caption("Urban Company ? Local research workspace")
+    render()
+    st.stop()
+
 st.caption("Urban Company · Product Management Research · Milestone 1")
 if not snapshot.is_file():
     st.error("Dashboard snapshot unavailable. Run python -m scripts.export_dashboard locally.")
@@ -90,10 +97,34 @@ with methods:
              "of their first completed core-category booking in the selected month. Exclude InstaHelp, "
              "redos, warranty claims, and refunded repeat bookings as specified in the research brief.")
     st.subheader("Milestone status")
-    st.markdown(
-        "- Source investigation and raw collection · Complete\n"
-        "- Deduplication and relevance screening · Pending\n"
-        "- Semantic AI tagging · Pending\n"
-        "- Human validation · Pending"
-    )
-    st.write("The public dashboard uses aggregate counts, source access notes, and official corporate links.")
+    research = data.get("research")
+    if not research:
+        st.info("Semantic AI tagging and human validation are pending.")
+    else:
+        state = research["state"]
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Screened records", f"{state['screened']}/{state['total']}")
+        c2.metric("Eligible AI-mapped", state["eligible_mapped"])
+        c3.metric("Pending records", state["pending"])
+        c4.metric("Failed records", state["failed"])
+        st.caption(f"Aggregate snapshot updated {research['as_of']}. "
+                   f"Human validation {research['human_validation']}. "
+                   f"{research['manual_labeled']}/{research['golden_count']} manual labels saved.")
+        st.dataframe(pd.DataFrame(state["states"].items(), columns=["Disposition", "Records"]), hide_index=True)
+        if state["pending"] or state["failed"]:
+            st.info("Mapping coverage is provisional while screening completes.")
+        available_charts = {name: rows for name, rows in research["charts"].items() if rows}
+        if available_charts:
+            chart = st.selectbox("Mapped cohort chart", list(available_charts))
+            frame = pd.DataFrame(available_charts[chart])
+            st.bar_chart(frame, x="label", y="records", horizontal=True)
+            st.dataframe(frame.rename(columns={"label": "Label", "records": "Records",
+                                              "denominator": "Eligible mapped denominator"}), hide_index=True)
+        if research["cluster_sizes"]:
+            st.subheader("Semantic cluster sizes")
+            st.bar_chart(pd.DataFrame({"Cluster": [str(i) for i in range(1, len(research["cluster_sizes"]) + 1)],
+                                       "Eligible reviews": research["cluster_sizes"]}),
+                         x="Cluster", y="Eligible reviews")
+            st.caption(f"{research['synthesized_themes']} clusters have evidence-cited synthesis.")
+        st.caption(research["display_limit"])
+    st.write("Public reviews are self-selected and cannot establish Urban Company's 90-day repeat-booking rate.")

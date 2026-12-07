@@ -1,5 +1,11 @@
 {
-  "total": 169,
+  "total": 201,
+  "collection_metrics": {
+    "unique_records": 201,
+    "exact_duplicate_records": 0,
+    "exact_duplicate_groups": 0,
+    "instahelp_mentions": 3
+  },
   "first_date": "2016-12-26",
   "last_date": "2026-12-02",
   "collected_through": "2026-12-07",
@@ -8,27 +14,27 @@
     "2017": 2,
     "2018": 9,
     "2019": 7,
-    "2020": 17,
-    "2021": 33,
-    "2022": 21,
-    "2023": 17,
-    "2024": 20,
-    "2025": 17,
-    "2026": 25
+    "2020": 19,
+    "2021": 43,
+    "2022": 23,
+    "2023": 20,
+    "2024": 27,
+    "2025": 22,
+    "2026": 28
   },
   "scripts": {
-    "LATIN": 167,
+    "LATIN": 199,
     "DEVANAGARI + LATIN": 2
   },
   "languages": {
-    "Unreported": 169
+    "Unreported": 201
   },
   "sources": [
     {
       "source": "ConsumerComplaints.in",
       "url": "https://www.consumercomplaints.in/urban-company-b115885",
-      "records": 169,
-      "access": "Public complaint pages with published pagination. Terms reviewed for noncommercial research; no account metadata or attachments collected. Complaint selection bias."
+      "records": 201,
+      "access": "Primary public listing completed across nine pages. Supplemental collection checks former-name listings, public inline complaint cards and published complaint sitemaps. The platform headline count is outside the collected denominator."
     },
     {
       "source": "Google Play",
@@ -95,6 +101,30 @@
       "url": "https://data.mendeley.com/datasets/hr6j6yr3gd/4",
       "records": 0,
       "access": "CC BY 4.0 repository metadata and original Google Play review file were located. The original file download returned HTTP 403 with a Cloudflare challenge. No data imported."
+    },
+    {
+      "source": "PissedConsumer",
+      "url": "https://www.pissedconsumer.com/static/terms-of-use.html",
+      "records": 0,
+      "access": "Urban Company listing exists. Terms require express permission for review collection or scraping."
+    },
+    {
+      "source": "Voxya",
+      "url": "https://voxya.com/terms-and-conditions",
+      "records": 0,
+      "access": "Urban Company complaints are publicly viewable. Review postings are limited to personal use under the terms. Research corpus permission was not supplied."
+    },
+    {
+      "source": "ReportConsumer.in",
+      "url": "https://reportconsumer.in/companies/urban-company",
+      "records": 0,
+      "access": "Company page checked. It explicitly listed zero reader reviews and zero public complaints."
+    },
+    {
+      "source": "Justdial",
+      "url": "https://www.justdial.com/Terms-of-Use",
+      "records": 0,
+      "access": "Urban Company reviews located. Terms prohibit automated extraction and data mining."
     }
   ],
   "documents": [

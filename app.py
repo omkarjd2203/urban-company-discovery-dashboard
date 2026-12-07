@@ -1,4 +1,4 @@
-﻿"""Public dashboard for the Urban Company research project."""
+"""Public dashboard for the Urban Company research project."""
 import json
 from pathlib import Path
 
@@ -28,6 +28,15 @@ with overview:
     active.metric("Customer sources", int(sources["records"].gt(0).sum()))
     reports.metric("Corporate documents", len(documents))
     validation.metric("Human validation", "Pending")
+
+    quality = data["collection_metrics"]
+    unique, duplicates, instahelp = st.columns(3)
+    unique.metric("Unique by exact-text check", f"{quality['unique_records']:,}")
+    duplicates.metric("Exact duplicate rows", f"{quality['exact_duplicate_records']:,}")
+    instahelp.metric("Explicit InstaHelp mentions", f"{quality['instahelp_mentions']:,}")
+    st.caption("Exact-text counts normalize Unicode, case and whitespace. Near duplicates remain unassessed. "
+               "InstaHelp counts include any explicit title or body mention, including mixed reviews. "
+               "These checks leave all raw records in the collection.")
 
     st.subheader("Customer records by publication year")
     if data["first_date"]:

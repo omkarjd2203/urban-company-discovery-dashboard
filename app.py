@@ -34,7 +34,7 @@ with overview:
     collected.metric("Customer records", f"{data['total']:,}")
     active.metric("Customer sources", int(sources["records"].gt(0).sum()))
     reports.metric("Corporate documents", len(documents))
-    validation.metric("Human validation", "Pending")
+    validation.metric("Human validation", data.get("research", {}).get("human_validation", "Pending"))
 
     quality = data["collection_metrics"]
     unique, duplicates, instahelp = st.columns(3)

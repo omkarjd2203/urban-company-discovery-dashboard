@@ -196,131 +196,162 @@
     }
   ],
   "research": {
-    "as_of": "2026-12-07T22:37:43+05:30",
+    "as_of": "2026-12-07T23:00:16+05:30",
     "state": {
       "total": 201,
-      "screened": 114,
+      "screened": 141,
       "states": {
-        "country_unconfirmed": 97,
+        "country_unconfirmed": 95,
+        "eligible": 38,
+        "irrelevant_or_low_information": 3,
         "duplicate": 2,
-        "eligible": 12,
-        "irrelevant_or_low_information": 3
+        "instahelp_only": 3
       },
-      "eligible_mapped": 12,
+      "eligible_mapped": 38,
       "failed": 0,
-      "pending": 87
+      "pending": 60
     },
     "phase": {
       "screening": "In progress",
       "mapping": "In progress",
       "themes": "Pending",
-      "golden": "Pending"
+      "golden": "Frozen"
     },
-    "golden_count": 0,
+    "golden_count": 20,
     "manual_labeled": 0,
     "human_validation": "Pending",
     "charts": {
       "Service category": [
         {
           "label": "Unknown",
-          "records": 9,
-          "denominator": 12
+          "records": 25,
+          "denominator": 38
         },
         {
           "label": "appliance repair",
-          "records": 3,
-          "denominator": 12
+          "records": 9,
+          "denominator": 38
+        },
+        {
+          "label": "water purifier",
+          "records": 2,
+          "denominator": 38
+        },
+        {
+          "label": "home cleaning",
+          "records": 1,
+          "denominator": 38
+        },
+        {
+          "label": "salon and wellness",
+          "records": 1,
+          "denominator": 38
         }
       ],
       "Satisfaction": [
         {
           "label": "Negative",
-          "records": 10,
-          "denominator": 12
+          "records": 26,
+          "denominator": 38
         },
         {
           "label": "Unknown",
-          "records": 2,
-          "denominator": 12
+          "records": 12,
+          "denominator": 38
         }
       ],
       "Journey stage": [
         {
-          "label": "Booking",
-          "records": 9,
-          "denominator": 12
+          "label": "Post-service",
+          "records": 31,
+          "denominator": 38
         },
         {
-          "label": "Post-service",
-          "records": 8,
-          "denominator": 12
+          "label": "Booking",
+          "records": 31,
+          "denominator": 38
         },
         {
           "label": "Delivery",
-          "records": 7,
-          "denominator": 12
+          "records": 28,
+          "denominator": 38
         },
         {
           "label": "Discovery",
-          "records": 7,
-          "denominator": 12
+          "records": 23,
+          "denominator": 38
         },
         {
           "label": "Selection",
-          "records": 5,
-          "denominator": 12
+          "records": 19,
+          "denominator": 38
         },
         {
           "label": "Requirement",
-          "records": 4,
-          "denominator": 12
+          "records": 13,
+          "denominator": 38
         },
         {
           "label": "Next requirement",
-          "records": 1,
-          "denominator": 12
+          "records": 13,
+          "denominator": 38
+        },
+        {
+          "label": "Payment",
+          "records": 12,
+          "denominator": 38
+        },
+        {
+          "label": "Repeat decision",
+          "records": 5,
+          "denominator": 38
+        },
+        {
+          "label": "Scheduling",
+          "records": 4,
+          "denominator": 38
         }
       ],
       "Actual repeat": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ],
       "90-day status": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ],
       "Future intention": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ],
       "Alternative provider": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ],
       "Requirement trigger": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ],
       "Category repeat": [
         {
           "label": "Unknown",
-          "records": 12,
-          "denominator": 12
+          "records": 38,
+          "denominator": 38
         }
       ]
     },

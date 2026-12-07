@@ -126,5 +126,20 @@ with methods:
                                        "Eligible reviews": research["cluster_sizes"]}),
                          x="Cluster", y="Eligible reviews")
             st.caption(f"{research['synthesized_themes']} clusters have evidence-cited synthesis.")
+        if research.get("public_themes"):
+            st.subheader("Themes and opportunity hypotheses")
+            st.dataframe(pd.DataFrame(research["public_themes"]).rename(columns={
+                "theme": "Theme", "opportunity_hypothesis": "Hypothesis to test",
+                "cluster_reviews": "Cluster reviews", "cited_support": "Cited support",
+                "eligible_denominator": "Eligible reviews",
+            }), hide_index=True, width="stretch")
+            st.caption("Cluster membership and cited support are separate denominators. See the local evidence explorer for review excerpts.")
+        if research.get("shortlist"):
+            st.subheader("Reviewed customer-side opportunities")
+            st.dataframe(pd.DataFrame(research["shortlist"]).rename(columns={
+                "theme": "Opportunity", "hypothesis": "Hypothesis to test",
+                "cited_support": "Cited supporting reviews", "eligible_reviews": "Eligible denominator",
+            }), hide_index=True, width="stretch")
+            st.caption("Cited support is a lower bound. These hypotheses require primary research.")
         st.caption(research["display_limit"])
     st.write("Public reviews are self-selected and cannot establish Urban Company's 90-day repeat-booking rate.")

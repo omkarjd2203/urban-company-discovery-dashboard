@@ -196,25 +196,25 @@
     }
   ],
   "research": {
-    "as_of": "2026-12-07T23:16:10+05:30",
+    "as_of": "2026-12-08T02:54:25+05:30",
     "state": {
       "total": 201,
-      "screened": 168,
+      "screened": 201,
       "states": {
         "country_unconfirmed": 95,
-        "eligible": 65,
+        "eligible": 98,
         "irrelevant_or_low_information": 3,
         "duplicate": 2,
         "instahelp_only": 3
       },
-      "eligible_mapped": 65,
+      "eligible_mapped": 98,
       "failed": 0,
-      "pending": 33
+      "pending": 0
     },
     "phase": {
-      "screening": "In progress",
-      "mapping": "In progress",
-      "themes": "Pending",
+      "screening": "Complete",
+      "mapping": "Complete",
+      "themes": "Available",
       "golden": "Frozen"
     },
     "golden_count": 20,
@@ -224,139 +224,183 @@
       "Service category": [
         {
           "label": "Unknown",
-          "records": 43,
-          "denominator": 65
+          "records": 59,
+          "denominator": 98
         },
         {
           "label": "appliance repair",
-          "records": 13,
-          "denominator": 65
+          "records": 20,
+          "denominator": 98
         },
         {
           "label": "home cleaning",
-          "records": 6,
-          "denominator": 65
+          "records": 13,
+          "denominator": 98
         },
         {
           "label": "salon and wellness",
-          "records": 2,
-          "denominator": 65
+          "records": 3,
+          "denominator": 98
         },
         {
           "label": "water purifier",
+          "records": 3,
+          "denominator": 98
+        },
+        {
+          "label": "painting",
           "records": 2,
-          "denominator": 65
+          "denominator": 98
         }
       ],
       "Satisfaction": [
         {
           "label": "Negative",
-          "records": 36,
-          "denominator": 65
+          "records": 52,
+          "denominator": 98
         },
         {
           "label": "Unknown",
-          "records": 29,
-          "denominator": 65
+          "records": 46,
+          "denominator": 98
         }
       ],
       "Journey stage": [
         {
-          "label": "Post-service",
-          "records": 56,
-          "denominator": 65
-        },
-        {
-          "label": "Booking",
-          "records": 56,
-          "denominator": 65
+          "label": "Unknown",
+          "records": 41,
+          "denominator": 98
         },
         {
           "label": "Delivery",
-          "records": 51,
-          "denominator": 65
+          "records": 39,
+          "denominator": 98
         },
         {
-          "label": "Discovery",
-          "records": 40,
-          "denominator": 65
-        },
-        {
-          "label": "Selection",
-          "records": 35,
-          "denominator": 65
-        },
-        {
-          "label": "Next requirement",
-          "records": 31,
-          "denominator": 65
-        },
-        {
-          "label": "Requirement",
-          "records": 27,
-          "denominator": 65
+          "label": "Post-service",
+          "records": 19,
+          "denominator": 98
         },
         {
           "label": "Payment",
-          "records": 26,
-          "denominator": 65
+          "records": 9,
+          "denominator": 98
         },
         {
-          "label": "Repeat decision",
-          "records": 17,
-          "denominator": 65
+          "label": "Booking",
+          "records": 6,
+          "denominator": 98
         },
         {
-          "label": "Scheduling",
-          "records": 13,
-          "denominator": 65
+          "label": "Requirement",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "Actual repeat": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Returner",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "90-day status": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Timing unknown",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "Future intention": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Will not return",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "Alternative provider": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Manufacturer service",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "Requirement trigger": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Reactive",
+          "records": 1,
+          "denominator": 98
         }
       ],
       "Category repeat": [
         {
           "label": "Unknown",
-          "records": 65,
-          "denominator": 65
+          "records": 97,
+          "denominator": 98
+        },
+        {
+          "label": "Cross-category",
+          "records": 1,
+          "denominator": 98
         }
       ]
     },
-    "cluster_sizes": [],
-    "synthesized_themes": 0,
+    "cluster_sizes": [
+      8,
+      19,
+      14,
+      26,
+      8,
+      9,
+      14
+    ],
+    "public_themes": [],
+    "shortlist": [
+      {
+        "theme": "Clear resolution after an incomplete service",
+        "hypothesis": "Help customers understand where a case stands and what they can do next.",
+        "cited_support": 5,
+        "eligible_reviews": 98
+      },
+      {
+        "theme": "Clear next steps after a missed or cancelled appointment",
+        "hypothesis": "Make booking disruptions and recovery options easier to understand and act on.",
+        "cited_support": 5,
+        "eligible_reviews": 98
+      },
+      {
+        "theme": "Service scope and warranty clarity",
+        "hypothesis": "Make booking scope, warranty terms and proof of service easier to find and understand.",
+        "cited_support": 5,
+        "eligible_reviews": 98
+      }
+    ],
+    "synthesized_themes": 7,
     "display_limit": "Public snapshot shows controlled aggregate labels. Evidence, validation forms and chat run locally."
   }
 }

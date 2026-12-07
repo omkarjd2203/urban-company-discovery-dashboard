@@ -31,10 +31,11 @@ with overview:
 
     quality = data["collection_metrics"]
     unique, duplicates, instahelp = st.columns(3)
-    unique.metric("Unique by exact-text check", f"{quality['unique_records']:,}")
-    duplicates.metric("Exact duplicate rows", f"{quality['exact_duplicate_records']:,}")
+    unique.metric("Unique reviews", f"{quality['unique_records']:,}")
+    duplicates.metric("Duplicate rows", f"{quality['duplicate_records']:,}")
     instahelp.metric("Explicit InstaHelp mentions", f"{quality['instahelp_mentions']:,}")
-    st.caption("Exact-text counts normalize Unicode, case and whitespace. Near duplicates remain unassessed. "
+    st.caption(f"Duplicate rows include {quality['exact_duplicate_records']} exact matches and "
+               f"{quality['confirmed_near_duplicate_records']} manually confirmed near matches. "
                "InstaHelp counts include any explicit title or body mention, including mixed reviews. "
                "These checks leave all raw records in the collection.")
 

@@ -1,9 +1,11 @@
 {
   "total": 201,
   "collection_metrics": {
-    "unique_records": 201,
+    "unique_records": 199,
+    "duplicate_records": 2,
     "exact_duplicate_records": 0,
     "exact_duplicate_groups": 0,
+    "confirmed_near_duplicate_records": 2,
     "instahelp_mentions": 3
   },
   "first_date": "2016-12-26",

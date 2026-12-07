@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urban Company | AI-Powered Discovery Engine</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css">
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    #dashboard { min-height: 100vh; }
+    #status { padding: 1rem 1.5rem; }
+  </style>
+</head>
+<body>
+  <div id="dashboard"><p id="status" role="status">Loading the Streamlit dashboard…</p></div>
+  <noscript>This dashboard requires JavaScript to run Streamlit in your browser.</noscript>
+  <script type="module">
+    const root = document.getElementById("dashboard");
+    const paths = ["app.py", "outputs/reports/dashboard_summary.json"];
+    try {
+      const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js");
+      const files = await Promise.all(paths.map(async (path) => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(`Unable to load ${path}`);
+        return [path, await response.text()];
+      }));
+      root.replaceChildren();
+      mount({ entrypoint: "app.py", requirements: ["pandas"], files: Object.fromEntries(files) }, root);
+    } catch (error) {
+      console.error(error);
+      root.textContent = "The dashboard could not load. Refresh this page to try again.";
+    }
+  </script>
+</body>
+</html>

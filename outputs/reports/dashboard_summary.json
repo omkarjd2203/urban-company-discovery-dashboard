@@ -1,0 +1,166 @@
+{
+  "total": 169,
+  "first_date": "2016-12-26",
+  "last_date": "2026-12-02",
+  "collected_through": "2026-12-07",
+  "yearly_counts": {
+    "2016": 1,
+    "2017": 2,
+    "2018": 9,
+    "2019": 7,
+    "2020": 17,
+    "2021": 33,
+    "2022": 21,
+    "2023": 17,
+    "2024": 20,
+    "2025": 17,
+    "2026": 25
+  },
+  "scripts": {
+    "LATIN": 167,
+    "DEVANAGARI + LATIN": 2
+  },
+  "languages": {
+    "Unreported": 169
+  },
+  "sources": [
+    {
+      "source": "ConsumerComplaints.in",
+      "url": "https://www.consumercomplaints.in/urban-company-b115885",
+      "records": 169,
+      "access": "Public complaint pages with published pagination. Terms reviewed for noncommercial research; no account metadata or attachments collected. Complaint selection bias."
+    },
+    {
+      "source": "Google Play",
+      "url": "https://developers.google.com/android-publisher/reply-to-reviews",
+      "records": 0,
+      "access": "Official reviews API requires publisher permission. No authorized export supplied."
+    },
+    {
+      "source": "Apple App Store",
+      "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?platform=ipad&see-all=reviews",
+      "records": 0,
+      "access": "Public listing visible; iTunes robots disallows RSS and Apple terms restrict automated collection. No App Store Connect authorization."
+    },
+    {
+      "source": "Trustpilot",
+      "url": "https://www.trustpilot.com/review/www.urbancompany.com",
+      "records": 0,
+      "access": "Current and former domain listings located. Terms require express permission for mining; public API requires a key. Neither supplied."
+    },
+    {
+      "source": "MouthShut",
+      "url": "https://www.mouthshut.com/product-reviews/urban-company-reviews-926055417",
+      "records": 0,
+      "access": "Public listing located. Robots blocks ChatGPT-User and declares reference-only use."
+    },
+    {
+      "source": "Reddit",
+      "url": "https://www.reddit.com/r/kolkata/comments/189vc7f",
+      "records": 0,
+      "access": "Discussions located via search. Reddit identifies Reddit for Researchers as its authorized research route. No approval supplied."
+    },
+    {
+      "source": "YouTube",
+      "url": "https://developers.google.com/youtube/v3/docs/commentThreads/list",
+      "records": 0,
+      "access": "Urban Company and UrbanClap videos identified. No configured authorized YouTube Data API access for comments."
+    },
+    {
+      "source": "Public social media",
+      "url": "https://docs.x.com/x-api/posts/search/introduction",
+      "records": 0,
+      "access": "No approved X or Meta research access or authorized export configured. Bluesky public AppView keyword search returned HTTP 403."
+    },
+    {
+      "source": "Independent household discussions",
+      "url": "https://citapp.iiitb.ac.in/wp-content/uploads/2022/03/Digital-Future-Society-Report-2021.pdf",
+      "records": 0,
+      "access": "Independent household-service research identified for context. No separately sourced authorized discussion corpus obtained."
+    },
+    {
+      "source": "Urban Company Investor Relations",
+      "url": "https://investorrelations.urbancompany.com/financials",
+      "records": 0,
+      "access": "Publisher-hosted shareholder letters, earnings-call transcripts, annual report, investor presentation and press releases. Separate document inventory."
+    },
+    {
+      "source": "Other public sources",
+      "url": "https://investorrelations.urbancompany.com/announcements",
+      "records": 0,
+      "access": "Corporate announcements and third-party press coverage identified. They supply context rather than first-person customer records."
+    },
+    {
+      "source": "Mendeley Data / HS-ABSA",
+      "url": "https://data.mendeley.com/datasets/hr6j6yr3gd/4",
+      "records": 0,
+      "access": "CC BY 4.0 repository metadata and original Google Play review file were located. The original file download returned HTTP 403 with a Cloudflare challenge. No data imported."
+    }
+  ],
+  "documents": [
+    {
+      "kind": "annual report",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Annual_Report_FY26.pdf"
+    },
+    {
+      "kind": "earnings-call transcript",
+      "url": "https://uc-investor-reports.s3.amazonaws.com/UC_Earnings_call_Transcript_31012026.pdf"
+    },
+    {
+      "kind": "earnings-call transcript",
+      "url": "https://uc-investor-reports.s3.amazonaws.com/Urban%20Company_Earnings%20call%20transcript_Q2%20FY26.pdf"
+    },
+    {
+      "kind": "earnings-call transcript",
+      "url": "https://uc-investor-reports.s3.amazonaws.com/Urban_Company_Earnings_Call_Transcript_Q4_FY26.pdf"
+    },
+    {
+      "kind": "earnings-call transcript",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Q1_FY27_Earnings_Conference_Call_Transcript.pdf"
+    },
+    {
+      "kind": "earnings-call transcript",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Q2%20FY27%20Earnings%20Conference%20Call%20Transcript.pdf"
+    },
+    {
+      "kind": "investor presentation",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Management_Presentation_August_2026.pdf"
+    },
+    {
+      "kind": "press release",
+      "url": "https://investor-reports.urbancompany.com/Urban_Company_Q2_FY26_Results_Press_Release.pdf"
+    },
+    {
+      "kind": "press release",
+      "url": "https://uc-investor-reports.s3.amazonaws.com/Press%20Release%20_%20Urban%20Company%20Q3%20FY26%20Results.pdf"
+    },
+    {
+      "kind": "press release",
+      "url": "https://uc-investor-reports.s3.amazonaws.com/Press%20release%20_%20Urban%20Company%20Q4%20FY26%20%26%20annual%20results.pdf"
+    },
+    {
+      "kind": "press release",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Q1%20FY27_results_Press_release.pdf"
+    },
+    {
+      "kind": "press release",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Q2%20FY27_results_Press_release.pdf"
+    },
+    {
+      "kind": "shareholder letter",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban+Company+Shareholders%27+Letter+and+Results+Q3+FY26.pdf"
+    },
+    {
+      "kind": "shareholder letter",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders%27_Letter_and_Results_Q1_FY27.pdf"
+    },
+    {
+      "kind": "shareholder letter",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders%27_Letter_and_Results_Q2_FY27.pdf"
+    },
+    {
+      "kind": "shareholder letter",
+      "url": "https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders%27_Letter_and_Results_Q4_FY26.pdf"
+    }
+  ]
+}

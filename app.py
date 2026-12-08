@@ -1,198 +1,312 @@
-﻿"""Public UC Discovery Studio backed by the existing aggregate snapshot."""
+"""Public UC Discovery Studio using precomputed aggregate research."""
 import json
+import textwrap
 from pathlib import Path
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
-SNAPSHOT = Path(__file__).parent / "outputs/reports/dashboard_summary.json"
-NAVY = "#173451"
-TEAL = "#087F73"
-RUST = "#B56B40"
-PAGES = (
-    "Executive overview", "Customer intelligence", "Comparative analysis",
-    "Retention intelligence", "Opportunity lab", "Evidence explorer",
-    "Ask the research engine", "Validation & methodology",
-)
+st.set_page_config(page_title='UC Discovery Studio', page_icon='??', layout='wide')
+NAVY = '#173451'
+TEAL = '#087F73'
+RUST = '#B56B40'
+INDIGO = '#5D6BAA'
+GREY = '#8795A5'
+SAT = {'Satisfied': TEAL, 'Dissatisfied': '#C45D60', 'Mixed': '#D69A3C', 'Unknown': GREY}
+st.markdown('''<style>
+.block-container{max-width:1500px;padding-top:2rem;padding-bottom:3rem}
+[data-testid="stMetric"]{background:white;border:1px solid #DFE6ED;padding:15px 18px;border-radius:12px;min-height:112px}
+[data-testid="stMetricValue"]{color:#173451;font-size:2rem}
+[data-testid="stSidebar"]{border-right:1px solid #DDE5EB}
+h1,h2,h3{letter-spacing:-.025em} .hero{background:#173451;color:white;padding:22px 26px;border-radius:14px;margin-bottom:20px}.hero h2{color:white;margin:0;font-size:27px}.hero p{color:#D8E5EF;margin:8px 0 0}.eyebrow{font-size:11px;letter-spacing:2px;color:#B6D8D5;font-weight:700}
+</style>''',unsafe_allow_html=True)
 
-st.set_page_config(page_title="UC Discovery Studio", layout="wide")
-st.markdown("""
-<style>
-.block-container{max-width:1280px;padding-top:2.3rem}
-.hero{background:#173451;border-radius:14px;color:white;padding:1.3rem 1.6rem;margin-bottom:1rem}
-.hero h1{color:white;margin:0;font-size:1.9rem;padding:0}
-.hero p{color:#D8E5EF;margin:.5rem 0 0}
-[data-testid="stMetric"]{background:white;border:1px solid #DFE6ED;border-radius:12px;padding:1rem}
-[data-testid="stSidebar"]{border-right:1px solid #DFE6ED}
-</style>
-""", unsafe_allow_html=True)
-
-snapshot = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
-research = snapshot["research"]
-cohort = research["state"]["eligible_mapped"]
-findings = research["studio_findings"]
-opportunities = research["shortlist"]
-audit_size = research["golden_count"]
-audit_labeled = research["manual_labeled"]
-snapshot_date = research["as_of"][:10]
+bundle = json.loads((Path(__file__).parent / 'outputs/reports/studio_aggregates.json').read_text(encoding='utf-8'))
+totals = bundle['totals']
+audit = bundle['audit']
+opportunities = pd.DataFrame(bundle['opportunities'])
+pages = ['Executive overview', 'Customer intelligence', 'Comparative analysis',
+         'Retention intelligence', 'Opportunity lab', 'Evidence explorer',
+         'Ask the research engine', 'Validation & methodology']
 
 with st.sidebar:
-    st.title("UC Discovery Studio")
-    st.caption("Independent Urban Company customer research")
-    page = st.radio("Navigation", PAGES)
+    st.title('UC Discovery Studio')
+    st.caption('Consumer growth • Research intelligence')
+    page = st.radio('Workspace', pages, label_visibility='collapsed')
     st.divider()
-    st.caption("Public aggregate snapshot · " + snapshot_date)
+    st.subheader('Research filters')
+    cohort = st.radio('Research cohort', list(bundle['cohorts']),
+                      format_func=lambda key: {'Broad': 'Indian-Market Research — 657',
+                                               'Strict': 'Location & Service Identified — 96'}[key])
+    selected = bundle['cohorts'][cohort]
+    selectors = {}
+    for field, label in [('service_category', 'Service category'), ('source', 'Source'),
+                         ('customer_satisfaction', 'Customer satisfaction')]:
+        labels = [row['label'] for row in selected['charts'][field]]
+        selectors[field] = st.selectbox(label, ['All', *labels])
+    st.caption('Service, source and satisfaction each highlight one published category in its own chart.')
+    st.caption('Independent research prototype')
 
-st.markdown(
-    f'<div class="hero"><h1>{page}</h1><p>Urban Company customer research</p></div>',
-    unsafe_allow_html=True,
-)
-st.caption(f"Analytical cohort · {cohort} mapped complaint reviews. Counts describe this sample.")
-
-
-def chart_rows(dimension):
-    rows = research["charts"][dimension]
-    displayed = [{"Label": item["label"].capitalize(), "Records": item["records"]}
-                 for item in rows if item["records"] >= 5]
-    if dimension == "Service category":
-        smaller = sum(item["records"] for item in rows if item["records"] < 5)
-        if smaller >= 5:
-            displayed.append({"Label": "Other service categories", "Records": smaller})
-    return pd.DataFrame(displayed)
-
-
-def distribution(dimension, color=TEAL):
-    st.bar_chart(chart_rows(dimension), x="Label", y="Records", horizontal=True, color=color)
-    st.caption(f"Counts use {cohort} mapped reviews. Categories below five are omitted or grouped.")
+n = selected['n']
+st.markdown(f'<div class="hero"><div class="eyebrow">URBAN COMPANY / CONSUMER GROWTH</div>'
+            f'<h2>{page}</h2><p>Understand the next genuine household-service decision • '
+            f'90-day repeat booking objective</p></div>', unsafe_allow_html=True)
+st.caption(f'Active cohort · **{n:,} records**. Small groups and complementary cells are withheld.')
+chart_number = 0
 
 
-def show_findings(items):
-    for item in items:
-        with st.container(border=True):
-            st.markdown(f"**{item['headline']}**")
-            st.write(item["implication"])
-            if item["count"] >= 5:
-                st.caption(f"{item['count']} cited reports in the {item['denominator']}-review cohort. "
-                           "Cited support is a lower bound.")
+def chart(fig, height=340):
+    global chart_number
+    chart_number += 1
+    fig.update_layout(template='plotly_white', height=height, margin=dict(l=12, r=22, t=22, b=12),
+                      font=dict(color=NAVY, size=12), paper_bgcolor='white', plot_bgcolor='white',
+                      legend=dict(orientation='h', y=-.2), legend_title_text='')
+    fig.update_xaxes(automargin=True)
+    fig.update_yaxes(automargin=True)
+    st.plotly_chart(fig, width='stretch', key=f'{page}_{chart_number}')
 
 
-if page == PAGES[0]:
-    for col, (label, value) in zip(st.columns(3), (
-        ("Collected records", snapshot["total"]),
-        ("Mapped analytical records", cohort),
-        ("Reviewed opportunities", len(opportunities)),
-    )):
-        col.metric(label, value)
+def series(field, key=None):
+    data = bundle['cohorts'][key or cohort]
+    rows = pd.DataFrame(data['charts'][field], columns=['label', 'count'])
+    rows['percentage'] = 100 * rows['count'] / data['n']
+    rows['n'] = data['n']
+    return rows
+
+
+def bars(field, color=TEAL, heading=None, unknown=False):
+    if heading:
+        st.subheader(heading)
+    rows = series(field)
+    if not unknown:
+        rows = rows[rows.label.ne('Unknown')]
+    if rows.empty:
+        st.info('No values for this measure are published in the selected cohort.')
+        return
+    rows = rows.sort_values('count')
+    highlight = selectors.get(field, 'All')
+    fig = px.bar(rows, x='count', y='label', orientation='h',
+                 text=rows.percentage.map(lambda p: f'{p:.1f}%'),
+                 custom_data=['percentage', 'n'], labels={'label': '', 'count': 'Review records'})
+    colors = [color if highlight in ('All', label) else '#CAD5DF' for label in rows.label]
+    fig.update_traces(marker_color=colors, textposition='auto',
+                      hovertemplate='%{y}<br>%{x} of %{customdata[1]} (%{customdata[0]:.1f}%)<extra></extra>')
+    chart(fig, max(230, min(550, 105 + 39 * len(rows))))
+
+
+def satisfaction():
+    st.subheader('Customer satisfaction')
+    rows = series('customer_satisfaction')
+    withheld = n - rows['count'].sum()
+    if withheld:
+        rows.loc[len(rows), ['label', 'count']] = ['Withheld categories', withheld]
+    fig = px.pie(rows, names='label', values='count', hole=.62, color='label', color_discrete_map=SAT)
+    pick = selectors['customer_satisfaction']
+    if pick != 'All':
+        fig.update_traces(pull=[.13 if label == pick else 0 for label in rows.label])
+    chart(fig, 315)
+
+
+def metrics(entries):
+    for col, (label, value, description) in zip(st.columns(len(entries)), entries):
+        col.metric(label, value, help=description)
+
+
+def funnel():
+    st.subheader('Data cleaning funnel')
+    fig = px.funnel(x=[totals['mapped'], totals['eligible'], totals['strict']],
+                    y=['AI mapped', 'Indian-market analytical', 'Location & service identified'],
+                    labels={'x': 'Records', 'y': ''}, color_discrete_sequence=[TEAL])
+    chart(fig, 260)
+    st.caption(f"{totals['excluded']:,} records were excluded or held before the broad cohort. "
+               'The strict subset is nested within the broad cohort.')
+
+
+def top_signal(field):
+    rows = series(field).query("label != 'Unknown'")
+    if rows.empty:
+        return 'No signal is displayed for this cohort.'
+    top = rows.sort_values(['count', 'label'], ascending=[False, True]).iloc[0]
+    return f'{top.label} appears in {int(top["count"])} of {n} records ({top.percentage:.1f}%).'
+
+
+def aggregate_findings():
+    return {
+        'Positive experience signals': top_signal('return_drivers'),
+        'Reported failure areas': top_signal('return_barriers_and_pain_points'),
+        'Customer expectations': top_signal('customer_expectations'),
+        'Repeat behavior': f"{totals['repeat']} reported repeat users in the broad {totals['eligible']}-record cohort. "
+                           'Review evidence cannot establish an actual 90-day retention rate.',
+        'Alternatives': top_signal('alternative_provider_type'),
+    }
+
+
+if page == 'Executive overview':
+    metrics([
+        ('Raw mapped', f"{totals['mapped']:,}", 'Fixed study total'),
+        ('Active evidence', f'{n:,}', 'Selected analytical cohort'),
+        ('Strict subset', totals['strict'], 'Fixed nested location and service subset'),
+        ('Reported repeat users', totals['repeat'], 'Fixed broad-cohort count. Self-reported use.'),
+    ])
+    st.subheader('Where UC succeeds — and where customers struggle')
     left, right = st.columns(2)
     with left:
-        st.subheader("Customer satisfaction")
-        distribution("Satisfaction", RUST)
+        bars('return_drivers', heading='Positive experience signals')
     with right:
-        st.subheader("Service category coverage")
-        distribution("Service category")
-    st.subheader("Research findings")
-    show_findings(findings[:3])
+        bars('return_barriers_and_pain_points', RUST, 'Reported failure areas')
+    st.caption('Multiple labels can occur per review. Positive experience signals describe reported value.')
+    left, right = st.columns(2)
+    with left:
+        satisfaction()
+    with right:
+        bars('customer_expectations', INDIGO, 'Customer expectations')
+    left, right = st.columns(2)
+    with left:
+        bars('source', INDIGO, 'Source composition', True)
+    with right:
+        bars('service_category', TEAL, 'Service category coverage', True)
+    funnel()
+    st.subheader('Top opportunity hypotheses')
+    for item in opportunities.head(3).itertuples():
+        st.markdown(f'**{item.opportunity} — {item.score:.2f}/5**')
+        st.write(item.problem)
+    st.caption('Fixed full-study analyst ranking. Frequency and causal impact are unmeasured.')
 
-elif page == PAGES[1]:
-    st.subheader("UC strengths")
-    st.info("The approved complaint snapshot has no positive-driver breakdown. "
-            "Customer interviews would help test which service experiences customers value.")
-    st.subheader("Reported failure areas")
-    show_findings(findings[:2])
-    st.subheader("Customer expectations")
-    show_findings(findings[2:3])
-    st.caption("Scope, warranty and proof of service are qualitative themes from the reviewed findings.")
+elif page == 'Customer intelligence':
+    left, right = st.columns(2)
+    with left:
+        bars('return_drivers', heading='Where UC wins')
+        bars('customer_expectations', INDIGO, 'Customer expectations')
+    with right:
+        bars('return_barriers_and_pain_points', RUST, 'Where UC fails')
+        bars('need_trigger', TEAL, 'Need triggers')
+    bars('severity', RUST, 'Reported issue severity', True)
+    st.caption('Severity is an inherited AI classification. Each rate uses the selected cohort denominator.')
 
-elif page == PAGES[2]:
-    st.subheader("Compare approved distributions")
-    dimension = st.selectbox("Distribution", ("Service category", "Satisfaction", "Journey stage"))
-    distribution(dimension)
-    if dimension == "Journey stage":
-        st.caption("A review can cover multiple stages. Counts may sum to more than the cohort size.")
-    st.subheader("Collection by publication year")
-    buckets = {}
-    for year, count in snapshot["yearly_counts"].items():
-        start = int(year) // 5 * 5
-        label = f"{start}–{start + 4}"
-        buckets[label] = buckets.get(label, 0) + count
-    coverage = pd.DataFrame(
-        [(year, count) for year, count in sorted(buckets.items()) if count >= 5],
-        columns=["Publication period", "Records"],
-    )
-    st.bar_chart(coverage, x="Publication period", y="Records", color=NAVY)
-    st.caption(f"Coverage uses the {snapshot['total']} collected records. "
-               "Collection volume varies by period and cannot establish a change in customer outcomes.")
-
-elif page == PAGES[3]:
-    st.subheader("Where issues surface")
-    distribution("Journey stage")
-    st.caption("A review can cover multiple stages.")
-    st.subheader("90-day repeat booking")
-    show_findings(findings[3:])
-    st.info("The snapshot cannot establish a verified 90-day repeat-booking rate. "
-            "The study would need linked booking records to measure it.")
-
-elif page == PAGES[4]:
-    st.subheader("Opportunity ranking by cited support")
-    ranking = pd.DataFrame(
-        [(item["theme"], item["cited_support"]) for item in opportunities],
-        columns=["Opportunity", "Cited reports"],
-    ).sort_values("Cited reports", ascending=False, kind="stable")
-    st.bar_chart(ranking, x="Opportunity", y="Cited reports", horizontal=True, color=TEAL)
-    st.caption("All three hypotheses tie on cited support in the published shortlist. "
-               "Citations do not measure frequency, business impact, or implementation priority.")
-    choice = st.selectbox("Opportunity", ranking["Opportunity"].tolist())
-    item = next(item for item in opportunities if item["theme"] == choice)
-    st.write(item["hypothesis"])
-    st.caption(f"Published shortlist basis · {item['cited_support']} cited reports "
-               f"among {item['eligible_reviews']} eligible reviews. "
-               "The shortlist and mapped charts use different published denominators.")
-
-elif page == PAGES[5]:
-    st.subheader("Explore aggregate findings")
-    query = st.text_input("Search findings")
-    matching = [item for item in findings
-                if query.strip().casefold() in f"{item['headline']} {item['implication']}".casefold()]
-    if matching:
-        show_findings(matching)
+elif page == 'Comparative analysis':
+    st.subheader('Source-wise comparison')
+    bars('source', INDIGO, unknown=True)
+    st.subheader('Broad vs strict cohort sensitivity')
+    dimension = st.selectbox('Compare signals', ['Pain points', 'Positive signals', 'Service categories', 'Source composition'])
+    field = {'Pain points': 'return_barriers_and_pain_points', 'Positive signals': 'return_drivers',
+             'Service categories': 'service_category', 'Source composition': 'source'}[dimension]
+    broad = series(field, 'Broad').set_index('label')
+    strict = series(field, 'Strict').set_index('label')
+    shared = broad.index.intersection(strict.index)
+    data = pd.concat([frame.loc[shared].reset_index().assign(Cohort=f'{key} (n={bundle["cohorts"][key]["n"]})')
+                      for key, frame in [('Broad', broad), ('Strict', strict)]])
+    if data.empty:
+        st.info('No shared publishable categories for this comparison.')
     else:
-        st.info("No aggregate findings match this search.")
-
-elif page == PAGES[6]:
-    st.subheader("Questions about the public evidence")
-    question = st.selectbox("Research question", (
-        "What problems do customers report?", "What do customers expect?",
-        "What does the study say about repeat use?", "Which opportunities were shortlisted?",
-        "What does the snapshot say about UC strengths?", "What was human-validated?",
-    ))
-    if question == "What problems do customers report?":
-        show_findings(findings[:3])
-    elif question == "What do customers expect?":
-        show_findings(findings[2:3])
-    elif question == "What does the study say about repeat use?":
-        show_findings(findings[3:])
-    elif question == "Which opportunities were shortlisted?":
-        for item in opportunities:
-            st.markdown(f"**{item['theme']}**")
-            st.write(item["hypothesis"])
-    elif question == "What does the snapshot say about UC strengths?":
-        st.info("The published sample does not include a positive-driver breakdown.")
+        chart(px.bar(data, y='label', x='percentage', color='Cohort', orientation='h',
+                     barmode='group', hover_data=['count', 'n'], color_discrete_sequence=[TEAL, INDIGO],
+                     labels={'label': '', 'percentage': '% of cohort'}), 380)
+    st.caption('The strict cohort is nested. Differences can reflect source composition.')
+    st.subheader('Service category × pain-point heatmap')
+    if cohort == 'Broad' and bundle['heatmap']:
+        cells = pd.DataFrame(bundle['heatmap'])
+        matrix = cells.pivot(index='category', columns='pain_point', values='band')
+        matrix.columns = ['<br>'.join(textwrap.wrap(label, 11)) for label in matrix.columns]
+        matrix.index = ['<br>'.join(textwrap.wrap(label, 21)) for label in matrix.index]
+        fig = px.imshow(matrix, aspect='auto', zmin=0, zmax=4, color_continuous_scale='Teal',
+                        labels={'color': '% band', 'x': 'Pain point', 'y': 'Service category'})
+        fig.update_coloraxes(colorbar=dict(tickvals=list(range(5)),
+            ticktext=['0–<20%', '20–<40%', '40–<60%', '60–<80%', '80–100%']))
+        fig.update_traces(hovertemplate='%{y}<br>%{x}<extra></extra>')
+        chart(fig, max(400, 130 + len(matrix) * 55))
+        st.caption('Broad study only. Colors show percentage bands. Blank cells are withheld.')
     else:
-        st.write(f"As of {snapshot_date}, the approved snapshot shows "
-                 f"{audit_labeled} of {audit_size} audit records with manual labels.")
-    st.caption("Answers are drawn from the approved aggregate snapshot.")
+        st.info('Select the broad cohort for the published banded heatmap.')
+
+elif page == 'Retention intelligence':
+    metrics([('Reported repeat users', totals['repeat'], 'Broad cohort, self-reported'),
+             ('Actual 90-day rate', 'Unavailable', 'Review data cannot establish a retention rate')])
+    left, right = st.columns(2)
+    with left:
+        bars('behavior_segment', INDIGO, 'Observed behavior segments', True)
+        bars('alternative_provider_type', RUST, 'Alternative-provider mentions')
+    with right:
+        bars('return_intention', TEAL, 'Stated return intentions', True)
+        bars('repeat_booking_pattern', TEAL, 'Repeat booking signals', True)
+    st.caption('Return intentions, reported repeat use and alternatives describe different behaviors. '
+               'Alternative mentions include intent or recommendations. Positive repeat detection was untested in the audit.')
+
+elif page == 'Opportunity lab':
+    st.subheader('Nine provisional opportunity hypotheses')
+    ordered = opportunities.sort_values('rank', ascending=False)
+    fig = px.bar(ordered, x='score', y='opportunity', orientation='h',
+                 text=ordered.score.map(lambda value: f'{value:.2f}'),
+                 labels={'score': 'Provisional score / 5', 'opportunity': ''}, color_discrete_sequence=[TEAL])
+    fig.update_xaxes(range=[0, 5.3])
+    chart(fig, 450)
+    st.subheader('Retention relevance vs customer-side control')
+    grouped = (opportunities.groupby(['control', 'relevance'])
+               .agg(hypotheses=('opportunity', '<br>'.join), ranks=('rank', lambda ranks: ', '.join(map(str, ranks))))
+               .reset_index())
+    fig = px.scatter(grouped, x='control', y='relevance', text='ranks', custom_data=['hypotheses'],
+                     labels={'control': 'Customer-side control (1–5)', 'relevance': 'Retention relevance (1–5)'},
+                     color_discrete_sequence=[TEAL])
+    fig.update_traces(marker_size=18, textposition='top center',
+                      hovertemplate='%{customdata[0]}<extra></extra>')
+    fig.update_xaxes(range=[.5, 5.5], dtick=1)
+    fig.update_yaxes(range=[.5, 5.5], dtick=1)
+    chart(fig, 345)
+    st.caption('Fixed whole-study analyst assessments. Point labels show ranks at each coordinate.')
+    st.subheader('Explore the problem, opportunity and research evidence')
+    name = st.selectbox('Opportunity', opportunities.opportunity)
+    item = opportunities[opportunities.opportunity.eq(name)].iloc[0]
+    metrics([('Provisional score', f'{item.score:.2f}/5', 'Fixed study score'),
+             ('Rank', int(item['rank']), 'Fixed analyst ordering'),
+             ('Selected support', int(item.support_count) if pd.notna(item.support_count) else 'Withheld',
+              'Curated support only. Counts below five withheld.')])
+    for label, key in [('Customer problem', 'problem'), ('Counterevidence and boundary', 'boundary'),
+                       ('Possible intervention', 'intervention'), ('Dependencies', 'dependency'),
+                       ('Research question', 'question')]:
+        st.markdown(f'**{label}** — {item[key]}')
+    st.caption('Curated support is a lower bound. Provisional scores do not estimate retention impact or reach.')
+    st.subheader('Research gaps')
+    st.dataframe(pd.DataFrame(bundle['gaps']).rename(columns={'gap': 'Research gap', 'validation_action': 'Validation action'}),
+                 hide_index=True, width='stretch')
+
+elif page == 'Evidence explorer':
+    st.subheader('Explore aggregate research findings')
+    query = st.text_input('Search findings').strip().casefold()
+    visible = {heading: finding for heading, finding in aggregate_findings().items()
+               if query in f'{heading} {finding}'.casefold()}
+    if not visible:
+        st.info('No aggregate findings match this search.')
+    for heading, finding in visible.items():
+        with st.container(border=True):
+            st.markdown(f'**{heading}**')
+            st.write(finding)
+    st.caption('The explorer indexes published summaries and cohort counts.')
+
+elif page == 'Ask the research engine':
+    st.subheader('Ask about the current research cohort')
+    answers = aggregate_findings()
+    answers['Top opportunities'] = ' · '.join(f'{r.opportunity} ({r.score:.2f}/5)' for r in opportunities.head(3).itertuples())
+    selected_question = st.selectbox('Research question', list(answers))
+    st.write(answers[selected_question])
+    st.caption('Deterministic answers use the public aggregate bundle.')
 
 else:
-    st.subheader("Human–AI validation")
-    for col, (label, value) in zip(st.columns(3), (
-        ("Frozen audit records", audit_size), ("Manual labels in snapshot", audit_labeled),
-        ("Agreement", "Unavailable"),
-    )):
-        col.metric(label, value)
-    st.write(f"The audit status was {research['human_validation'].lower()} on {snapshot_date}. "
-             "The public snapshot supports no estimate of label agreement or model accuracy.")
-    st.subheader("Research scope")
-    st.write(f"{research['state']['screened']} reviews were screened and {cohort} were mapped "
-             "in this complaint-source study.")
-    st.caption("Public complaints are a selected sample. Findings describe reported experiences "
-               "and cannot estimate company-wide satisfaction or retention.")
+    st.subheader('Human–AI labeling agreement')
+    metrics([('Normalized agreement', f"{audit['agreement']:.2f}%",
+              f"{audit['normalized_matches']} / {audit['comparisons']}"),
+             ('Informative non-metadata', f"{audit['informative_agreement']:.2f}%",
+              f"{audit['informative_matches']} / {audit['informative_fields']}"),
+             ('Golden-set reviews', audit['reviews'], f"{audit['comparisons']} field comparisons"),
+             ('Disagreements', audit['disagreements'], 'Normalized disagreements')])
+    st.write(f"{audit['normalized_matches']} of {audit['comparisons']} normalized comparisons matched. "
+             f"The informative non-metadata subset matched in {audit['informative_matches']} of "
+             f"{audit['informative_fields']} comparisons.")
+    st.warning(f"Manual labeling independence could not be verified. {audit['joint_unknown']} fields were jointly Unknown. "
+               'All return-status and repeat-pattern labels were Unknown. The audit measured observed agreement.')
+    data = pd.DataFrame(audit['categories']).sort_values('agreement_pct')
+    chart(px.bar(data, x='agreement_pct', y='category', orientation='h', color_discrete_sequence=[TEAL],
+                 labels={'agreement_pct': 'Normalized agreement %', 'category': ''}), 640)
+    funnel()
+    st.subheader('Research methods')
+    st.write('The broad cohort covers Indian-market candidates. The nested strict cohort requires location and service evidence. '
+             'Inherited source and geography labels limit representativeness.')

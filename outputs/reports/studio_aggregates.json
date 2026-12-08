@@ -1,0 +1,781 @@
+{
+  "study_date": "2026-12-08",
+  "totals": {
+    "mapped": 1253,
+    "eligible": 657,
+    "strict": 96,
+    "excluded": 596,
+    "repeat": 38,
+    "opportunities": 9
+  },
+  "cohorts": {
+    "Broad": {
+      "n": 657,
+      "charts": {
+        "alternative_provider_type": [
+          {
+            "label": "Local vendor",
+            "count": 24
+          },
+          {
+            "label": "Unknown",
+            "count": 602
+          }
+        ],
+        "behavior_segment": [
+          {
+            "label": "Dissatisfied; repeat unknown",
+            "count": 391
+          },
+          {
+            "label": "Mixed; repeat unknown",
+            "count": 41
+          },
+          {
+            "label": "Reported repeat usage",
+            "count": 38
+          }
+        ],
+        "customer_expectations": [
+          {
+            "label": "Lasting resolution",
+            "count": 123
+          },
+          {
+            "label": "Post-service support",
+            "count": 242
+          },
+          {
+            "label": "Quality",
+            "count": 259
+          },
+          {
+            "label": "Reliability",
+            "count": 273
+          },
+          {
+            "label": "Transparency",
+            "count": 219
+          },
+          {
+            "label": "Unknown",
+            "count": 30
+          }
+        ],
+        "customer_satisfaction": [
+          {
+            "label": "Dissatisfied",
+            "count": 417
+          },
+          {
+            "label": "Satisfied",
+            "count": 175
+          }
+        ],
+        "need_trigger": [
+          {
+            "label": "Breakdown",
+            "count": 72
+          },
+          {
+            "label": "Grooming",
+            "count": 39
+          },
+          {
+            "label": "Unknown",
+            "count": 511
+          }
+        ],
+        "repeat_booking_pattern": [
+          {
+            "label": "Cross-category",
+            "count": 12
+          },
+          {
+            "label": "Unknown",
+            "count": 633
+          }
+        ],
+        "return_barriers_and_pain_points": [
+          {
+            "label": "Cancellation",
+            "count": 76
+          },
+          {
+            "label": "Delays",
+            "count": 113
+          },
+          {
+            "label": "High price",
+            "count": 121
+          },
+          {
+            "label": "Lack of trust",
+            "count": 121
+          },
+          {
+            "label": "Poor quality",
+            "count": 191
+          },
+          {
+            "label": "Poor support",
+            "count": 239
+          },
+          {
+            "label": "Unavailability",
+            "count": 48
+          },
+          {
+            "label": "Unknown",
+            "count": 200
+          }
+        ],
+        "return_drivers": [
+          {
+            "label": "Convenience",
+            "count": 77
+          },
+          {
+            "label": "Quality",
+            "count": 173
+          },
+          {
+            "label": "Trust",
+            "count": 23
+          },
+          {
+            "label": "Unknown",
+            "count": 441
+          }
+        ],
+        "return_intention": [
+          {
+            "label": "Unknown",
+            "count": 629
+          }
+        ],
+        "return_status": [
+          {
+            "label": "Returner",
+            "count": 38
+          },
+          {
+            "label": "Unknown",
+            "count": 619
+          }
+        ],
+        "service_category": [
+          {
+            "label": "Appliance Repair",
+            "count": 121
+          },
+          {
+            "label": "Home Cleaning",
+            "count": 72
+          },
+          {
+            "label": "Multiple Categories",
+            "count": 20
+          },
+          {
+            "label": "Painting & Waterproofing",
+            "count": 16
+          },
+          {
+            "label": "Plumbing / Electrical / Carpentry",
+            "count": 46
+          },
+          {
+            "label": "Salon & Spa at Home",
+            "count": 35
+          },
+          {
+            "label": "Unknown",
+            "count": 318
+          }
+        ],
+        "severity": [
+          {
+            "label": "High",
+            "count": 180
+          },
+          {
+            "label": "Medium",
+            "count": 258
+          }
+        ],
+        "source": [
+          {
+            "label": "ConsumerComplaints.in",
+            "count": 167
+          },
+          {
+            "label": "Other sources",
+            "count": 490
+          }
+        ]
+      }
+    },
+    "Strict": {
+      "n": 96,
+      "charts": {
+        "alternative_provider_type": [
+          {
+            "label": "Local vendor",
+            "count": 7
+          },
+          {
+            "label": "Unknown",
+            "count": 83
+          }
+        ],
+        "behavior_segment": [
+          {
+            "label": "Dissatisfied; repeat unknown",
+            "count": 70
+          },
+          {
+            "label": "Mixed; repeat unknown",
+            "count": 7
+          },
+          {
+            "label": "Reported repeat usage",
+            "count": 11
+          }
+        ],
+        "customer_expectations": [
+          {
+            "label": "Lasting resolution",
+            "count": 33
+          },
+          {
+            "label": "Post-service support",
+            "count": 64
+          },
+          {
+            "label": "Quality",
+            "count": 47
+          },
+          {
+            "label": "Reliability",
+            "count": 53
+          },
+          {
+            "label": "Transparency",
+            "count": 41
+          }
+        ],
+        "customer_satisfaction": [
+          {
+            "label": "Dissatisfied",
+            "count": 76
+          },
+          {
+            "label": "Satisfied",
+            "count": 5
+          }
+        ],
+        "need_trigger": [
+          {
+            "label": "Breakdown",
+            "count": 24
+          },
+          {
+            "label": "Grooming",
+            "count": 12
+          },
+          {
+            "label": "Unknown",
+            "count": 51
+          }
+        ],
+        "repeat_booking_pattern": [
+          {
+            "label": "Cross-category",
+            "count": 6
+          },
+          {
+            "label": "Unknown",
+            "count": 87
+          }
+        ],
+        "return_barriers_and_pain_points": [
+          {
+            "label": "Cancellation",
+            "count": 12
+          },
+          {
+            "label": "Delays",
+            "count": 34
+          },
+          {
+            "label": "High price",
+            "count": 16
+          },
+          {
+            "label": "Lack of trust",
+            "count": 38
+          },
+          {
+            "label": "Poor quality",
+            "count": 56
+          },
+          {
+            "label": "Poor support",
+            "count": 59
+          },
+          {
+            "label": "Unavailability",
+            "count": 12
+          },
+          {
+            "label": "Unknown",
+            "count": 7
+          }
+        ],
+        "return_drivers": [
+          {
+            "label": "Convenience",
+            "count": 6
+          },
+          {
+            "label": "Quality",
+            "count": 17
+          },
+          {
+            "label": "Trust",
+            "count": 6
+          },
+          {
+            "label": "Unknown",
+            "count": 76
+          }
+        ],
+        "return_intention": [
+          {
+            "label": "Unknown",
+            "count": 90
+          }
+        ],
+        "return_status": [
+          {
+            "label": "Returner",
+            "count": 11
+          },
+          {
+            "label": "Unknown",
+            "count": 85
+          }
+        ],
+        "service_category": [
+          {
+            "label": "Appliance Repair",
+            "count": 27
+          },
+          {
+            "label": "Home Cleaning",
+            "count": 28
+          },
+          {
+            "label": "Multiple Categories",
+            "count": 6
+          },
+          {
+            "label": "Painting & Waterproofing",
+            "count": 9
+          },
+          {
+            "label": "Plumbing / Electrical / Carpentry",
+            "count": 9
+          },
+          {
+            "label": "Salon & Spa at Home",
+            "count": 12
+          }
+        ],
+        "severity": [
+          {
+            "label": "High",
+            "count": 50
+          },
+          {
+            "label": "Medium",
+            "count": 41
+          }
+        ],
+        "source": [
+          {
+            "label": "ConsumerComplaints.in",
+            "count": 72
+          },
+          {
+            "label": "Other sources",
+            "count": 24
+          }
+        ]
+      }
+    }
+  },
+  "heatmap": [
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Cancellation",
+      "band": 0
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Delays",
+      "band": 1
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "High price",
+      "band": 1
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Lack of trust",
+      "band": 1
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Poor quality",
+      "band": 3
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Poor support",
+      "band": 2
+    },
+    {
+      "category": "Appliance Repair",
+      "pain_point": "Unavailability",
+      "band": 0
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Cancellation",
+      "band": 1
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Delays",
+      "band": 1
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "High price",
+      "band": 0
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Lack of trust",
+      "band": 1
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Poor quality",
+      "band": 2
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Poor support",
+      "band": 2
+    },
+    {
+      "category": "Home Cleaning",
+      "pain_point": "Unavailability",
+      "band": 0
+    },
+    {
+      "category": "Multiple Categories",
+      "pain_point": "Poor quality",
+      "band": 2
+    },
+    {
+      "category": "Plumbing / Electrical / Carpentry",
+      "pain_point": "High price",
+      "band": 1
+    },
+    {
+      "category": "Plumbing / Electrical / Carpentry",
+      "pain_point": "Lack of trust",
+      "band": 1
+    },
+    {
+      "category": "Plumbing / Electrical / Carpentry",
+      "pain_point": "Poor quality",
+      "band": 1
+    },
+    {
+      "category": "Plumbing / Electrical / Carpentry",
+      "pain_point": "Poor support",
+      "band": 1
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Cancellation",
+      "band": 1
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Delays",
+      "band": 0
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "High price",
+      "band": 0
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Lack of trust",
+      "band": 0
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Poor quality",
+      "band": 1
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Poor support",
+      "band": 2
+    },
+    {
+      "category": "Salon & Spa at Home",
+      "pain_point": "Unavailability",
+      "band": 1
+    }
+  ],
+  "opportunities": [
+    {
+      "rank": 1,
+      "opportunity": "Service requirement matching",
+      "score": 4.444,
+      "problem": "Translate a real problem into an appropriate core service; current fixed service descriptions may not fit the need.",
+      "intervention": "Guided symptom-to-service explanation with abstention when uncertain; no professional allocation changes.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Can the customer describe the next need and select an appropriate service without calling a local provider?",
+      "control": 4,
+      "relevance": 4,
+      "support_count": 5,
+      "boundary": "Standard service descriptions can work well for routine jobs."
+    },
+    {
+      "rank": 2,
+      "opportunity": "Cross-category confidence",
+      "score": 4.167,
+      "problem": "Trust in one category may not transfer to a different category; category choice is context-dependent.",
+      "intervention": "Explain category-specific service scope and evidence; avoid pushing unnecessary services.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "When a new need arises, why does a satisfied UC customer consider a local vendor first?",
+      "control": 4,
+      "relevance": 5,
+      "support_count": null,
+      "boundary": "Customers also describe successful cross-category use and choosing UC by default."
+    },
+    {
+      "rank": 3,
+      "opportunity": "Scope and cost transparency",
+      "score": 4.0,
+      "problem": "Uncertainty about scope and final charges can undermine informed provider selection.",
+      "intervention": "Explain existing fee components and known inclusions; never alter prices or promise an unverified estimate.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Would clearer explanations change provider choice if the total price remains unchanged?",
+      "control": 4,
+      "relevance": 4,
+      "support_count": 6,
+      "boundary": "Customers sometimes perceive platform pricing and quality as favorable compared with alternatives."
+    },
+    {
+      "rank": 4,
+      "opportunity": "Preferred professional continuity",
+      "score": 3.889,
+      "problem": "Customers value familiarity but may not understand whether and how they can rebook a preferred professional.",
+      "intervention": "Explain existing rebook options and alternatives without promising availability or modifying allocation.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Is same-professional access essential or would a clearly explained alternative satisfy the customer?",
+      "control": 2,
+      "relevance": 5,
+      "support_count": null,
+      "boundary": "A satisfactory replacement can preserve continuity even when the same professional is unavailable."
+    },
+    {
+      "rank": 5,
+      "opportunity": "On-platform decision confidence",
+      "score": 3.889,
+      "problem": "Platform loyalty can differ from professional loyalty; users may compare value and protection.",
+      "intervention": "Neutral explanation of official service terms and tradeoffs; cannot change pricing or manage professionals.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Why does the customer choose a channel, and what customer-side information would genuinely influence that choice?",
+      "control": 2,
+      "relevance": 5,
+      "support_count": null,
+      "boundary": "Platform replacements and perceived protection can outweigh the appeal of direct booking."
+    },
+    {
+      "rank": 6,
+      "opportunity": "Post-service confidence",
+      "score": 3.833,
+      "problem": "Customers want lasting resolution and clear access to past service information.",
+      "intervention": "User-provided service history summary and guidance on available support; no warranty adjudication or ticket action.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Does post-service information reduce uncertainty and influence later provider choice, or is actual operational resolution necessary?",
+      "control": 3,
+      "relevance": 3,
+      "support_count": null,
+      "boundary": "Positive maintenance guidance and perceived value can coexist with post-service concerns."
+    },
+    {
+      "rank": 7,
+      "opportunity": "Booking lifecycle clarity",
+      "score": 3.667,
+      "problem": "Prior booking state or payment visibility can block the next attempt.",
+      "intervention": "Explain displayed status and permitted next steps; fixing account state requires backend support and is outside standalone MVP scope.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "How often does previous booking state actually block a new qualifying booking, and what can customer-side guidance solve?",
+      "control": 2,
+      "relevance": 5,
+      "support_count": null,
+      "boundary": "Some repeat customers describe easy bookings across categories."
+    },
+    {
+      "rank": 8,
+      "opportunity": "Need-based service planning",
+      "score": 3.111,
+      "problem": "Customers may benefit from organizing genuine recurring service needs, but evidence of forgetting is limited.",
+      "intervention": "Opt-in planning based on user-stated needs and service history, with no unnecessary nudges.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Do customers miss genuine needs because of planning friction, or do they simply not need another service?",
+      "control": 4,
+      "relevance": 3,
+      "support_count": null,
+      "boundary": "Customers who already choose UC by default may gain little from reminders."
+    },
+    {
+      "rank": 9,
+      "opportunity": "Family-service coordination",
+      "score": 3.056,
+      "problem": "The booking customer and service recipient may differ; communication and location can be confusing.",
+      "intervention": "Recipient and location checklist or shareable user-provided summary; no automated messages or account changes.",
+      "dependency": "Customer-side concept only; verify current product capability, data access, safety and operational dependencies.",
+      "question": "Is coordinating on behalf of others a recurring obstacle to choosing UC, or a narrow booking friction?",
+      "control": 3,
+      "relevance": 3,
+      "support_count": null,
+      "boundary": "Easy household booking provides a general boundary. Family-specific counterevidence was unavailable."
+    }
+  ],
+  "audit": {
+    "reviews": 20,
+    "comparisons": 320,
+    "normalized_matches": 312,
+    "agreement": 97.5,
+    "informative_matches": 74,
+    "informative_fields": 80,
+    "informative_agreement": 92.5,
+    "disagreements": 8,
+    "joint_unknown": 202,
+    "categories": [
+      {
+        "category": "source",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "review_date",
+        "agreement_pct": 90.0
+      },
+      {
+        "category": "city",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "service_category",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "customer_satisfaction",
+        "agreement_pct": 95.0
+      },
+      {
+        "category": "customer_type",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "return_status",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "return_intention",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "repeat_booking_pattern",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "return_drivers",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "return_barriers_and_pain_points",
+        "agreement_pct": 95.0
+      },
+      {
+        "category": "customer_expectations",
+        "agreement_pct": 90.0
+      },
+      {
+        "category": "need_trigger",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "alternative_provider_and_reason",
+        "agreement_pct": 100.0
+      },
+      {
+        "category": "unmet_needs_and_root_cause",
+        "agreement_pct": 90.0
+      },
+      {
+        "category": "customer_profile",
+        "agreement_pct": 100.0
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "gap": "Actual 90-day retention",
+      "validation_action": "Recruit both returners and non-returners with at least 90 days observation; record distinct completed events, category and dates, exclude redo/warranty/refund/InstaHelp."
+    },
+    {
+      "gap": "Genuine next-service need",
+      "validation_action": "Reconstruct all household needs after anchor, including delayed, DIY and no need; separate lack of demand from lost choice."
+    },
+    {
+      "gap": "Provider switching",
+      "validation_action": "Ask who handled each need and why; distinguish actual use, consideration and recommendation."
+    },
+    {
+      "gap": "Satisfied non-returners",
+      "validation_action": "Recruit satisfactory-anchor non-returners; compare their next decisions with returners."
+    },
+    {
+      "gap": "Service category",
+      "validation_action": "Ask anchor and next-need categories; avoid treating unknown as a service."
+    },
+    {
+      "gap": "Indian geography and source bias",
+      "validation_action": "Use strict subset as sensitivity check only; recruit across at least two categories; record location at city level only."
+    },
+    {
+      "gap": "Opportunity frequency",
+      "validation_action": "Validate reach through interviews and additional focused evidence mapping; do not substitute selected counts for incidence."
+    },
+    {
+      "gap": "Time and product evolution",
+      "validation_action": "Check recency and current feature availability during interviews; no causal trends from changing source mix."
+    }
+  ]
+}

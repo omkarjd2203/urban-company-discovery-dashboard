@@ -1,23 +1,28 @@
-﻿# UC Discovery Studio · Public aggregate release
+﻿# UC Discovery Studio · Public research release
 
-Run from a clean checkout:
+The dashboard serves the completed 8 December 2026 study. It reads
+`outputs/reports/studio_aggregates.json` and requires no private files.
 
 ```powershell
 python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-The app reads the existing approved JSON snapshot and requires only
-Streamlit and pandas. The GitHub Pages launcher runs the same app in the
-browser using Stlite. Views show fixed public-cohort distributions. Searches
-and selectors act on approved summaries, chart dimensions, and opportunity
-hypotheses. There are no row-level records, intersecting filters or downloads.
+The GitHub Pages launcher runs the same app in Stlite. The bundle contains
+fixed study totals, frozen analysis labels summarized by cohort, binned
+heatmap cells, nine analyst hypotheses and category-level agreement results.
 
-The snapshot's audit status is dated. It records a frozen 20-review audit
-and zero manual labels, so the public app displays no agreement percentage.
-The opportunity chart ranks the approved shortlist by equal cited support.
+The strict subset is nested. Small and complementary cells are withheld
+across the broad and strict charts. Source is grouped as the primary complaint
+platform versus all other sources. The service, source and satisfaction
+selectors highlight independent distributions. The broad-only heatmap uses
+percentage bands. There are no row keys, raw text, review URLs, linked audit
+records, intersecting filters, or downloads.
 
-For Streamlit Community Cloud, select this GitHub repository, branch `main`
-and entry point `app.py` in the authorized Streamlit account. No secrets
-are required. Verify the assigned URL and anonymous access after deployment.
-[Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+The 20-review audit measures observed agreement. Independence was unverified.
+The audit did not test positive repeat detection, and the study cannot
+estimate actual 90-day retention. Opportunity scores are provisional
+analyst assessments.
+
+Streamlit Community Cloud can use `main` and `app.py` without secrets.
+A signed-in Streamlit workspace with GitHub access is needed to deploy there.

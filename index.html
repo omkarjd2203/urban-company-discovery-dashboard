@@ -16,7 +16,7 @@
   <noscript>This dashboard requires JavaScript to run Streamlit in your browser.</noscript>
   <script type="module">
     const root = document.getElementById("dashboard");
-    const paths = ["app.py", "outputs/reports/dashboard_summary.json"];
+    const paths = ["app.py", "outputs/reports/studio_aggregates.json"];
     try {
       const { mount } = await import("https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.js");
       const files = await Promise.all(paths.map(async (path) => {
@@ -25,7 +25,7 @@
         return [path, await response.text()];
       }));
       root.replaceChildren();
-      mount({ entrypoint: "app.py", requirements: ["pandas"], files: {
+      mount({ entrypoint: "app.py", requirements: ["pandas", "plotly"], files: {
           ...Object.fromEntries(files),
           ".streamlit/config.toml": '[theme]\nbase="light"\nprimaryColor="#0F766E"\nbackgroundColor="#F4F6FA"\nsecondaryBackgroundColor="#FFFFFF"\ntextColor="#1E293B"'
         } }, root);

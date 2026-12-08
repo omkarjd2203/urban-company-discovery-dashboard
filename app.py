@@ -43,7 +43,7 @@ with overview:
         for finding in research["studio_findings"]:
             with st.container(border=True):
                 st.markdown(f"**{finding['headline']}**")
-                st.caption(f"{finding['count']}/{finding['denominator']} mapped reviews ? {finding['strength']}")
+                st.caption(f"{finding['count']}/{finding['denominator']} mapped reviews · {finding['strength']}")
                 st.write(finding["implication"])
     collected, active, reports, validation = st.columns(4)
     collected.metric("Customer records", f"{data['total']:,}")

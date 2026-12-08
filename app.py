@@ -5,18 +5,25 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Urban Company | Discovery Engine", layout="wide")
+st.set_page_config(page_title="UC Discovery Studio", layout="wide")
 snapshot = Path(__file__).parent / "outputs/reports/dashboard_summary.json"
 
-st.title("AI-Powered Discovery Engine")
+st.markdown("""<style>
+h1, h2, h3 { color: #142B45 !important; }
+[data-testid="stSidebar"] { background: #FFFFFF; border-right: 1px solid #E2E8F0; }
+[data-testid="stMetricValue"] { color: #0F766E; }
+[data-testid="stCaptionContainer"] { color: #64748B; }
+[data-testid="stMainBlockContainer"] { padding-top: 2.25rem; }
+</style>""", unsafe_allow_html=True)
+st.title("UC Discovery Studio")
+st.caption("AI-Powered Retention Intelligence")
 if (Path(__file__).parent / "data/analysis/research.sqlite3").is_file():
     from src.research_dashboard import render
 
-    st.caption("Urban Company ? Local research workspace")
     render()
     st.stop()
 
-st.caption("Urban Company · Product Management Research · Milestone 1")
+st.info("Increase 90-day repeat bookings.")
 if not snapshot.is_file():
     st.error("Dashboard snapshot unavailable. Run python -m scripts.export_dashboard locally.")
     st.stop()
@@ -27,9 +34,17 @@ documents = pd.DataFrame(data["documents"])
 link = st.column_config.LinkColumn("Source link", display_text="Open source")
 
 overview, coverage, corporate, methods = st.tabs(
-    ["Overview", "Source coverage", "Corporate documents", "Research status"]
+    ["Executive Overview", "Source coverage", "Corporate documents", "Research Quality"]
 )
 with overview:
+    research = data.get("research", {})
+    if research.get("studio_findings"):
+        st.subheader("Research findings")
+        for finding in research["studio_findings"]:
+            with st.container(border=True):
+                st.markdown(f"**{finding['headline']}**")
+                st.caption(f"{finding['count']}/{finding['denominator']} mapped reviews ? {finding['strength']}")
+                st.write(finding["implication"])
     collected, active, reports, validation = st.columns(4)
     collected.metric("Customer records", f"{data['total']:,}")
     active.metric("Customer sources", int(sources["records"].gt(0).sum()))

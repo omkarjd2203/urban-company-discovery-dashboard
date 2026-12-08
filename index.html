@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Urban Company | AI-Powered Discovery Engine</title>
+  <title>UC Discovery Studio</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.13.0/build/stlite.css">
   <style>
     body { margin: 0; font-family: system-ui, sans-serif; }
@@ -25,7 +25,10 @@
         return [path, await response.text()];
       }));
       root.replaceChildren();
-      mount({ entrypoint: "app.py", requirements: ["pandas"], files: Object.fromEntries(files) }, root);
+      mount({ entrypoint: "app.py", requirements: ["pandas"], files: {
+          ...Object.fromEntries(files),
+          ".streamlit/config.toml": '[theme]\nbase="light"\nprimaryColor="#0F766E"\nbackgroundColor="#F4F6FA"\nsecondaryBackgroundColor="#FFFFFF"\ntextColor="#1E293B"'
+        } }, root);
     } catch (error) {
       console.error(error);
       root.textContent = "The dashboard could not load. Refresh this page to try again.";

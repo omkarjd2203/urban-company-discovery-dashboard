@@ -40,15 +40,15 @@
     },
     {
       "source": "Google Play",
-      "url": "https://developers.google.com/android-publisher/reply-to-reviews",
+      "url": "https://play.google.com/store/apps/details?hl=en_IN&id=com.urbanclap.urbanclap",
       "records": 0,
-      "access": "Official reviews API requires publisher permission. No authorized export supplied."
+      "access": "India-localized listing visible. Official review API requires publisher authorization. No authorized export supplied."
     },
     {
       "source": "Apple App Store",
-      "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?platform=ipad&see-all=reviews",
+      "url": "https://apps.apple.com/in/app/urban-company-home-services/id1032480595?platform=iphone&see-all=reviews",
       "records": 0,
-      "access": "Public listing visible; iTunes robots disallows RSS and Apple terms restrict automated collection. No App Store Connect authorization."
+      "access": "India listing visible. RSS returned HTTP 200 on a status-only check. India Media Services terms restrict automated copying/analysis. No approved feed use or publisher export verified."
     },
     {
       "source": "Trustpilot",
@@ -100,9 +100,9 @@
     },
     {
       "source": "Mendeley Data / HS-ABSA",
-      "url": "https://data.mendeley.com/datasets/hr6j6yr3gd/4",
+      "url": "https://data.mendeley.com/datasets/hr6j6yr3gd/2",
       "records": 0,
-      "access": "CC BY 4.0 repository metadata and original Google Play review file were located. The original file download returned HTTP 403 with a Cloudflare challenge. No data imported."
+      "access": "CC BY 4.0 metadata and three version 2 files listed. All three repository download links returned HTTP 403. No file contents inspected and no reviews imported."
     },
     {
       "source": "PissedConsumer",
@@ -196,18 +196,19 @@
     }
   ],
   "research": {
-    "as_of": "2026-12-08T02:54:25+05:30",
+    "as_of": "2026-12-08T09:59:53+05:30",
     "state": {
       "total": 201,
       "screened": 201,
       "states": {
-        "country_unconfirmed": 95,
-        "eligible": 98,
-        "irrelevant_or_low_information": 3,
+        "country_unconfirmed": 92,
+        "eligible": 101,
+        "irrelevant_or_low_information": 1,
         "duplicate": 2,
-        "instahelp_only": 3
+        "instahelp_only": 3,
+        "probable_india": 2
       },
-      "eligible_mapped": 98,
+      "eligible_mapped": 101,
       "failed": 0,
       "pending": 0
     },
@@ -224,149 +225,149 @@
       "Service category": [
         {
           "label": "Unknown",
-          "records": 59,
-          "denominator": 98
+          "records": 62,
+          "denominator": 101
         },
         {
           "label": "appliance repair",
           "records": 20,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "home cleaning",
           "records": 13,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "salon and wellness",
           "records": 3,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "water purifier",
           "records": 3,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "painting",
           "records": 2,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Satisfaction": [
         {
           "label": "Negative",
-          "records": 52,
-          "denominator": 98
+          "records": 54,
+          "denominator": 101
         },
         {
           "label": "Unknown",
-          "records": 46,
-          "denominator": 98
+          "records": 47,
+          "denominator": 101
         }
       ],
       "Journey stage": [
         {
           "label": "Unknown",
-          "records": 41,
-          "denominator": 98
+          "records": 42,
+          "denominator": 101
         },
         {
           "label": "Delivery",
           "records": 39,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "Post-service",
-          "records": 19,
-          "denominator": 98
+          "records": 20,
+          "denominator": 101
         },
         {
           "label": "Payment",
           "records": 9,
-          "denominator": 98
+          "denominator": 101
         },
         {
           "label": "Booking",
-          "records": 6,
-          "denominator": 98
+          "records": 7,
+          "denominator": 101
         },
         {
           "label": "Requirement",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Actual repeat": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Returner",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "90-day status": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Timing unknown",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Future intention": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Will not return",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Alternative provider": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Manufacturer service",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Requirement trigger": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Reactive",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ],
       "Category repeat": [
         {
           "label": "Unknown",
-          "records": 97,
-          "denominator": 98
+          "records": 100,
+          "denominator": 101
         },
         {
           "label": "Cross-category",
           "records": 1,
-          "denominator": 98
+          "denominator": 101
         }
       ]
     },
@@ -401,6 +402,36 @@
       }
     ],
     "synthesized_themes": 7,
-    "display_limit": "Public snapshot shows controlled aggregate labels. Evidence, validation forms and chat run locally."
+    "display_limit": "Public snapshot shows controlled aggregate labels. Evidence, validation forms and chat run locally.",
+    "studio_findings": [
+      {
+        "headline": "Customers report repeated efforts to get help, with unclear escalation or resolution.",
+        "denominator": 101,
+        "implication": "Reduce repeated contact and uncertainty.",
+        "strength": "Individually checked reports",
+        "count": 5
+      },
+      {
+        "headline": "Customers describe no-shows or cancellations after scheduling and sometimes after advance payment.",
+        "denominator": 101,
+        "implication": "Help customers avoid unnecessary waiting and uncertainty over money already paid.",
+        "strength": "Individually checked reports",
+        "count": 5
+      },
+      {
+        "headline": "Customers describe differences between expected scope, recorded warranty coverage, or the receipt they expected.",
+        "denominator": 101,
+        "implication": "Help customers check expectations and resolve disputes with a clear reference.",
+        "strength": "Individually checked reports",
+        "count": 5
+      },
+      {
+        "headline": "Direct reports of repeat behavior are sparse",
+        "denominator": 101,
+        "implication": "Interview customers about their next genuine need and verify timing in booking data.",
+        "strength": "Direct behavior with incomplete timing",
+        "count": 1
+      }
+    ]
   }
 }

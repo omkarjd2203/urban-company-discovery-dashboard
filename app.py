@@ -652,7 +652,7 @@ def explorer():
 suggestions=["What are our strongest discovery findings?","What do customers expect after completing a booking?","What prevents customers from booking again?","Why might customers consider local providers?","Compare reliability and transparency.","Which unmet needs are most frequently documented?","Which opportunities appear across multiple categories?","What supports default-provider preference?","Which opportunities have weak supporting evidence?","What evidence contradicts our opportunity hypotheses?","What separates reported returners from non-returners?","Which research questions cannot be answered reliably?","Which opportunity areas could influence repeat bookings?"]
 
 def ask():
-    st.caption("The research used AI-assisted classification. This assistant uses deterministic retrieval from published evidence across the full active scope. It calls no live generative model. Chart highlights do not change answers.")
+    st.caption("ChatGPT assisted with research classification. This assistant uses deterministic retrieval from published evidence across the full active scope. It calls no live generative model. Chart highlights do not change answers.")
     with st.expander("Suggested questions",expanded=not ss.chat):
         for i,s in enumerate(suggestions):
             if st.button(s,key=f"ask{i}"): ss.chat.append(s)
@@ -703,7 +703,7 @@ def ask():
 def disagreements():
     rows=[(r["category"],round((100-r["agreement_pct"])*a["reviews"]/100)) for r in a["categories"] if r["agreement_pct"]<100]
     st.table(pd.DataFrame(rows,columns=["Field","Normalized disagreements"]).set_index("Field"))
-    st.caption("Date differences concern metadata. Disagreements in interpretive fields may reflect ambiguity or error. Per-item causes are unavailable.")
+    st.caption("Date differences concern metadata. Disagreements in interpretive fields may reflect ambiguity or error. The Evidence Log lists the eight retrospective recommendations.")
     st.caption("The review assessments remain provisional. The three analyst corrections are documented separately in the Evidence Log.")
 
 def validation():
@@ -715,7 +715,7 @@ def validation():
         with right:
             st.write("Raw agreement requires identical labels. Normalization standardizes dates and compares controlled multi-label fields as unordered sets. Descriptive fields require exact matches.")
             st.write(f"Both labels were Unknown in {a['joint_unknown']} comparisons. Informative agreement focuses on substantive non-metadata fields so shared missingness does not dominate.")
-        st.warning("Independent manual coding could not be verified. All return-status, repeat-pattern and return-driver labels were Unknown in this sample. Positive repeat detection remains untested.")
+        st.warning("The separate manual-review workflow is documented. Blind annotation was not independently certified. All return-status, repeat-pattern and return-driver labels were Unknown in this sample. Positive repeat detection remains untested.")
     elif v=="Golden Set":
         st.write(f"{a['reviews']} manually labelled reviews × {len(a['categories'])} fields = {a['comparisons']} comparisons. Original labels remain separate and restricted.")
         data=pd.DataFrame(a["categories"]).sort_values("agreement_pct")
@@ -735,7 +735,7 @@ def evidence_log():
         sources()
         st.write(d.geo)
         st.write(d.objective)
-        st.write("The earlier 101-record complaint study used Ollama qwen2.5:3b. Its model and prompt digests appear in the Evidence Log. The full 1,253-record study has separate batch provenance. Its exact model and prompt are unverified.")
+        st.write("ChatGPT classified the three supplied files across 16 fields. Its exact model version and full prompt configuration were not recovered. Codex supported implementation and verification. The Ollama digests in the Evidence Log apply only to the earlier complaint study.")
         matrix()
     elif v==views[1]:
         st.markdown("## 5. "+log.split("## 5. ",1)[1].split("## 6. ",1)[0])

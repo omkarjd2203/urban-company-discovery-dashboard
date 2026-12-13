@@ -1,6 +1,6 @@
 # Urban Company · Part 1 AI Discovery Evidence Log
 
-**UC Discovery Studio | Consumer Growth | Submission audit, 13 December 2026**
+**92.5% informative Human–AI agreement** · 74 of 80 non-metadata comparisons with information on at least one side. This measures classification agreement, not retention prediction.
 
 The study asks what might influence a customer's choice of Urban Company for another genuine service need. The business outcome is a subsequent eligible completed booking within 90 days of the first completed core-service booking in the selected month. InstaHelp, redos, warranty claims and refunded bookings are excluded. Reviews do not establish the eligible transaction population, elapsed time or qualifying repeat rate.
 
@@ -33,28 +33,69 @@ The 75 additions all came from the earlier country-unconfirmed group. The nine e
 
 ## 2. Cleaning, geography and classification
 
-The completed master combines ten mapping batches and 20 frozen audit predictions. The audit items are already in the master. Twelve are also in the active set. Source keys were checked for uniqueness and the published selection was reconciled against the final eligibility flags. The audit used stored labels without rerunning inference or changing past decisions.
+The recovered ChatGPT project history documents classification of three supplied research files across 16 fields. The ten original batch CSVs and the frozen golden set reconcile to the master recovered from the ChatGPT file library. Each batch’s record keys match the master’s batch assignment.
 
-Final dispositions account for all 596 excluded or held records. They include 208 low-information records, 197 geography holds, 62 product or membership context records, 46 housekeeping holds, 45 InstaHelp or mixed records, 18 duplicates and 20 other out-of-scope records combining unrelated, partner and international material. These are final mutually exclusive dispositions. Intermediate screening flags can overlap.
+| Classification stage | Records | Classification stage | Records |
+|---|---:|---|---:|
+| Frozen golden set | 20 | Batch 006 | 150 |
+| Batch 001 | 30 | Batch 007 | 150 |
+| Batch 002 | 30 | Batch 008 | 300 |
+| Batch 003 | 30 | Batch 009 | 300 |
+| Batch 004 | 50 | Batch 010 | 143 |
+| Batch 005 | 50 | **Total including golden set** | **1,253** |
 
-The active set includes India-market candidates with unconfirmed individual location, including storefront and complaint-platform signals. A narrower historical subset requires stated India location and core-service evidence. It is nested inside the active set. The 657 cannot be described as verified India-only.
+The ten batches account for 1,233 records. The 20 frozen items are already in the master. Twelve are also in the active set. No audit item was added to the totals a second time.
+
+### Final exclusions and holds
+
+| Final disposition | Records | Final disposition | Records |
+|---|---:|---|---:|
+| Low information | 208 | InstaHelp or mixed | 45 |
+| Geography hold | 197 | Unrelated or professional-side | 19 |
+| Product or membership context | 62 | Duplicate | 18 |
+| Possible housekeeping | 46 | International | 1 |
+
+These mutually exclusive final dispositions total **596**. Intermediate screening flags can overlap. The single international disposition is a study-wide processing total. No source, service or person is linked to it.
+
+The 657 Active Evidence Records are Indian-market candidates. Storefront and complaint-platform signals do not establish an individual’s location. The **96 records with a stated India location and core service** form a nested subset of the 657. They are neither additional records nor a count of verified individual customers.
 
 Frozen classifications cover the source and review date, city, service, satisfaction, customer type, return status, intention, repeat pattern, positive drivers, barriers, expectations, need trigger, alternatives and reasons, unmet needs and inferred causes, and customer profile. Several fields allow multiple tags. A tag may reflect an inference. The 66 active paraphrased notes are distinct from supplied review and complaint text.
 
-## 3. Model and prompt provenance
+## 3. AI classification and implementation provenance
+
+**ChatGPT · classification.** The recovered conversation identifies ChatGPT as the tool used to assign the 16 fields across the three inputs. The exact historical underlying model version and complete prompt configuration were not recovered. Batch files verify the outputs and volumes, but cannot establish those missing details.
+
+**Codex · implementation.** Codex supported the dashboard implementation, file reconciliation, testing and release. Deterministic code applied the stored eligibility flags, counted approved tags, calculated percentages and compared frozen labels. These steps did not generate replacement classifications.
 
 **Earlier complaint-only mapping.** The saved outputs for the 101 eligible complaints record Ollama model `qwen2.5:3b`. The screening audit also contains deterministic decisions. The following identifiers come directly from the historical mapping outputs.
 
 - Model digest `357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b`
 - Prompt digest `29f68960f22327b0f4ed906d7557f5ac6e2a36f60536dbd0109b1c999556254f`
 
-**Completed study.** The consolidated files retain the batch assignments, frozen predictions and analytical labels. The recovered evidence does not establish a single exact model version or verbatim prompt for the entire 1,253-record run. The earlier digests cannot establish that provenance. The completed study used deterministic aggregation over existing AI-assisted classifications.
+These digests apply only to the earlier complaint workflow. They identify neither the ChatGPT model nor its prompt.
 
-**Public Ask AI.** The assistant retrieves indexed findings and counts from approved aggregates. It calls no live generative model. It cannot retrieve private records or infer missing customer histories.
+**Public Ask AI.** The assistant retrieves indexed findings and counts from approved aggregates. It calls no live generative model and cannot retrieve private records or infer missing customer histories.
 
-## 4. Twenty manually labelled golden-set items
+## 4. Manual review workflow and validation
 
-The completed manual export was joined to 20 frozen predictions by internal key. Both sides contained the same 20 unique items and all 320 field positions. The tab-separated manual file used Windows-1252 encoding. The historical comparison recorded one text encoding difference involving currency symbols without a change in narrative. The earlier pilot's pending validation status does not describe this completed audit.
+### Recovered sequence · 8 December 2026, UTC
+
+| Time | Event recorded in the historical file timeline |
+|---|---|
+| 15:55 | Blank manual audit and separate frozen AI prediction files created. |
+| 18:35 | Interactive manual audit questionnaire generated. |
+| 18:42 | Project researcher uploaded the completed manual audit. |
+| 18:46 | Human–AI validation results generated. |
+
+The manual template contained 320 blank label cells. The completed manual export and the frozen prediction file share the same 20 unique review keys and 16 classification fields. All 320 frozen AI labels match their corresponding master labels.
+
+The supplied historical reinspection reports that the questionnaire states AI predictions are hidden and that none of the 13 longer frozen AI unmet-need descriptions appeared verbatim in the HTML. This supports a **documented separate manual-review workflow**. It cannot independently certify blind annotation or rule out prior exposure to labels.
+
+### Agreement results
+
+**Primary measure · 92.5% informative Human–AI agreement (74/80).** The earlier recalled 85% figure has no recovered calculation and is superseded by the reproducible results below.
+
+The completed manual export used tab-separated Windows-1252 text. The historical comparison recorded a currency-symbol encoding difference in one narrative. Both sides were joined by internal key. The earlier pilot’s pending validation status does not describe this completed audit.
 
 | Normalized outcome per item | Items | Field matches | Field disagreements |
 |---|---:|---:|---:|
@@ -62,7 +103,7 @@ The completed manual export was joined to 20 frozen predictions by internal key.
 | 15 of 16 fields matched | 8 | 120 | 8 |
 | **Total** | **20** | **312** | **8** |
 
-Each item contributes 16 equally weighted comparisons. Raw agreement requires identical values. Normalization standardizes dates to ISO and compares controlled multi-label selections as unordered sets. Descriptive labels require exact agreement. No partial semantic credit was awarded. Sixteen date-format differences became matches.
+After normalization, 12/20 reviews matched completely and 8/20 differed on one field each. Each item contributes 16 equally weighted comparisons. Raw agreement requires identical values. Normalization standardizes dates to ISO and compares controlled multi-label selections as unordered sets. Descriptive labels require exact agreement. No partial semantic credit was awarded. Sixteen date-format differences became matches.
 
 | Measure | Calculation | Agreement |
 |---|---:|---:|
@@ -72,21 +113,28 @@ Each item contributes 16 equally weighted comparisons. Raw agreement requires id
 | Excluding source and date | 274 / 280 | 97.9% |
 | **Informative non-metadata** | **(274 − 200) / (280 − 200) = 74 / 80** | **92.5%** |
 
-Jointly Unknown means both sides recorded missing information. This includes a customer profile where both household and channel were unknown. There were 202 such comparisons overall and 200 after removing source and date. The headline measure focuses on substantive information. The equal raw and informative percentages have different denominators.
+Jointly Unknown means both sides recorded missing information. This includes a customer profile where both household and channel were unknown. Jointly Unknown fields accounted for 202/320 comparisons overall and 200/280 after removing source and date. The headline measure focuses on substantive information. The equal raw and informative percentages have different denominators.
 
-### Normalized disagreements
+### Normalized disagreement register
 
-| Field | Differences out of 20 | Review finding |
-|---|---:|---|
-| Review date | 2 | The source metadata supported the frozen date where the manual entry was unknown. |
-| Satisfaction | 1 | Prior positive experience and current friction allowed more than one sentiment convention. |
-| Barriers and pain points | 1 | The review assessment found support for the frozen quality and cancellation tags. |
-| Customer expectations | 2 | One difference concerned inferred reliability. The other concerned whether a scheduling failure established a workmanship expectation. |
-| Unmet needs and inferred causes | 2 | The review assessment found support for the inferred needs. Severity remained a judgment. |
+Eight normalized differences occurred across eight separate reviews. The other 11 fields had no normalized differences. The aliases below indicate golden-set positions and omit the original record keys, dates, customer wording and identifying details.
 
-The other 11 fields had no normalized differences. The eight differences occurred on eight separate items. These assessments are proposed interpretations. Final adjudication remains pending. Original human and AI labels were preserved.
+**Retrospective analyst recommendations.** These are interpretations of the original differences. They do not constitute a second independent human audit or approved changes to the master. Both original labels remain frozen in each case. The agreement calculations retain all eight disagreements.
 
-**Limits.** The audit is small and nonrepresentative, with one manual annotator. Independence cannot be established from the exports. Return status, repeat pattern and positive return drivers were jointly Unknown in every audit item. Positive repeat detection was therefore untested. Agreement does not measure population accuracy or retention prediction.
+| Item | Field | Recommendation and rationale |
+|---|---|---|
+| G03 | Barriers and pain points | Support the AI classification. The account reports both poor quality and cancellation. |
+| G09 | Review date | Support the AI date based on source metadata. The manual entry was unknown. |
+| G10 | Satisfaction | Both readings are defensible. Current dissatisfaction and a mixed experience across time reflect different reference periods. |
+| G11 | Review date | Support the AI date based on source metadata. The manual entry was unknown. |
+| G14 | Unmet needs and inferred causes | Support the AI interpretation of the reported need. Severity remains an analyst judgment. |
+| G16 | Customer expectations | Prefer the conservative human classification. Reliability was inferred rather than explicitly expressed. |
+| G18 | Unmet needs and inferred causes | The complaint supports the AI interpretation of the need. The reported allegations remain unverified. |
+| G19 | Customer expectations | Prefer the narrower AI classification. Scheduling and attendance evidence does not establish an additional workmanship expectation. |
+
+The register accounts for two date differences, two expectation differences, two unmet-need differences, one satisfaction difference and one barrier difference. Normalization resolved 16 date-format-only differences separately.
+
+**Limits.** The audit is small and nonrepresentative, with one manual annotator. The separate workflow does not prove independence. Return status, repeat pattern and positive return drivers were jointly Unknown in every audit item. Positive repeat detection was therefore untested. Agreement does not measure population accuracy or retention prediction.
 
 ## 5. Three documented interpretation corrections
 
@@ -138,10 +186,26 @@ The product control and metric pathways in the explorer are analyst judgments. I
 
 ## 7. Audit trail and publication controls
 
+### Recovered validation files
+
+| Historical artifact | Role |
+|---|---|
+| `UC_Blind_Manual_Audit_20.csv` | Blank manual template |
+| `UC_AI_Predictions_Holdout_20.csv` | Separate frozen predictions |
+| `UC_Blind_Audit_Interactive.html` | Interactive questionnaire |
+| `UC_Manual_Audit_Completed.csv` | Researcher’s completed labels |
+| `field_comparison_320.csv` | Field-level comparisons |
+| `disagreement_log.csv` | Eight normalized differences |
+| `UC_Human_AI_Validation_Package.zip` | Archived validation materials |
+
+The artifact inventory, UTC chronology and questionnaire inspection come from the recovered project history and the researcher’s supplied verification. Local checks compared the blank template, frozen predictions, completed manual export, disagreement register, master and ten batches. The questionnaire HTML, field-comparison export and package were not re-opened for this release.
+
+### Additional evidence sources
+
 - **Collection and earlier eligibility** — complaint screening audit, saved mapped reviews and the semantic mapping section of the historical AI evidence log.
 - **Consolidation** — master AI-tagged export, eligible India-market export, Studio facts and the updated 8 December evidence appendix.
 - **Interpretation corrections** — the three cases recorded in that appendix, summarized without record identifiers.
 - **Validation** — completed manual audit, frozen audit predictions, validation report, disagreement register and field and review agreement summaries.
 - **Public release** — studio_aggregates.json, historical opportunity sensitivity table and the aggregate publication rules. The 13 December audit reconciled the original keys locally, reproduced the agreement calculations and checked the 12 candidate mappings.
 
-Only aggregate evidence is published. Individual source rows, internal identifiers, original text, URLs, dated audit responses and linked labels remain private. Small research cells and complementary values are withheld. The audit reports field-level disagreement totals without exposing individual items. No research classification was regenerated or overwritten.
+Only aggregate evidence is published. Individual source rows, internal identifiers, original text, URLs, dated audit responses and linked labels remain private. Small source and analytical cells and their complementary values are withheld. The audit reports field-level disagreement totals without exposing individual items. No research classification was regenerated or overwritten.

@@ -63,7 +63,7 @@ h1{font-size:26px!important}
 </style>""")
 pages=["Overview","Discovery Questions","Customer Insights","Opportunity Explorer","Evidence Explorer","Ask AI","Human-AI Validation","Evidence Log","Customer Expectations & Needs","Retention Intelligence","Service & Category Analysis","Compare Opportunities","Methodology & Limitations"]
 icons=["dashboard","quiz","groups","target","database","forum","verified","history","lightbulb","repeat","grid_view","compare_arrows","menu_book"]
-groups={"DISCOVERY":[0,2,8,9,10],"OPPORTUNITY INTELLIGENCE":[3,11,4],"AI INTELLIGENCE":[5,6],"DOCUMENTATION":[7,12]}
+groups={"DISCOVERY":[0,1,2,8,9,10],"OPPORTUNITY INTELLIGENCE":[3,11,4],"AI INTELLIGENCE":[5,6],"DOCUMENTATION":[7,12]}
 
 ss=st.session_state
 ss.setdefault("page",0)
@@ -90,7 +90,7 @@ with st.sidebar:
     for group,indices in groups.items():
         st.html(f"<small>{group}</small>")
         for i in indices:
-            active=ss.page==i or (ss.page==1 and i==2)
+            active=ss.page==i
             st.button(pages[i],key=f"nav{i}",icon=f":material/{icons[i]}:",type="primary" if active else "secondary",width="stretch",on_click=go_to,args=(i,))
     st.html('<div class="subtitle">Part 1 &nbsp; / &nbsp; 8 December 2026</div>')
 
@@ -184,9 +184,10 @@ def sources():
         fig.update_xaxes(visible=False,range=[0,max(mapped)*1.5])
         fig.update_yaxes(automargin=True)
         chart(fig,195)
-    st.dataframe(pd.DataFrame({"Source":labels,"Mapped inventory*":mapped,"Active":active,
+    st.dataframe(pd.DataFrame({"Source":labels,"Mapped inventory":mapped,"Active":active,
                                "Share of active":[f"{v/n:.1%}" for v in active]}),hide_index=True,height="content")
-    st.caption(f"* Complaint inventory · dashboard_summary.json ({d.complaints} collected). Remaining mapped records by subtraction. Active groups · Broad → source. The separate collection screen reports 101 eligible. The difference cannot be reconciled at record level. Store shares are unavailable.")
+    st.caption("All 201 complaints were matched across studies. Of 101 previously eligible, 92 remained and 9 fell outside scope. The broader screen included 75 previously country-unconfirmed records, giving 167 active complaints.")
+    st.caption("Twelve source labels were verified privately. Small source cells and complementary counts require grouped publication. See the Evidence Log for the reconciliation.")
     st.write("Complaint feedback may overstate friction. Check whether support problems recur beyond complaint channels before generalising.")
 
 def experience():
@@ -651,7 +652,7 @@ def explorer():
 suggestions=["What are our strongest discovery findings?","What do customers expect after completing a booking?","What prevents customers from booking again?","Why might customers consider local providers?","Compare reliability and transparency.","Which unmet needs are most frequently documented?","Which opportunities appear across multiple categories?","What supports default-provider preference?","Which opportunities have weak supporting evidence?","What evidence contradicts our opportunity hypotheses?","What separates reported returners from non-returners?","Which research questions cannot be answered reliably?","Which opportunity areas could influence repeat bookings?"]
 
 def ask():
-    st.caption("Deterministic retrieval from indexed research findings · full active scope regardless of highlights. No live model or external service.")
+    st.caption("The research used AI-assisted classification. This assistant uses deterministic retrieval from published evidence across the full active scope. It calls no live generative model. Chart highlights do not change answers.")
     with st.expander("Suggested questions",expanded=not ss.chat):
         for i,s in enumerate(suggestions):
             if st.button(s,key=f"ask{i}"): ss.chat.append(s)
@@ -664,6 +665,10 @@ def ask():
             with st.spinner("Checking published evidence…"):
                 ids,selected=d.answer_for(prompt)
             query=prompt.casefold()
+            if any(word in query for word in ("complaint platform","complaint records","101","167","source inventory","source mix")):
+                st.write("ConsumerComplaints.in contributed 201 of 1,253 mapped records and 167 of 657 active records. Other sources contributed 1,052 mapped and 490 active records.")
+                st.caption("Evidence Log · Of the earlier 101 eligible complaints, 92 remained. The broader study added 75 country-unconfirmed records. Source groups protect small cells.")
+                continue
             if any(word in query for word in ("india","geograph","dataset","data scope","mapped records")):
                 st.write(f"{d.mapped:,} Collected & Mapped Records yielded {d.scope}. "+d.geo)
                 st.caption("Source: studio_aggregates.json / totals and Broad")
@@ -699,7 +704,7 @@ def disagreements():
     rows=[(r["category"],round((100-r["agreement_pct"])*a["reviews"]/100)) for r in a["categories"] if r["agreement_pct"]<100]
     st.table(pd.DataFrame(rows,columns=["Field","Normalized disagreements"]).set_index("Field"))
     st.caption("Date differences concern metadata. Disagreements in interpretive fields may reflect ambiguity or error. Per-item causes are unavailable.")
-    for case in d.corrections: st.write(case)
+    st.caption("The review assessments remain provisional. The three analyst corrections are documented separately in the Evidence Log.")
 
 def validation():
     v=st.radio("Audit",["Validation Overview","Golden Set","Disagreement Analysis"],horizontal=True,label_visibility="collapsed")
@@ -708,7 +713,7 @@ def validation():
         left,right=st.columns([1,2])
         with left: ring(d.info,d.base,"Informative")
         with right:
-            st.write("Raw agreement requires an exact match. Normalization reduces differences in representation. The snapshot does not specify every transformation.")
+            st.write("Raw agreement requires identical labels. Normalization standardizes dates and compares controlled multi-label fields as unordered sets. Descriptive fields require exact matches.")
             st.write(f"Both labels were Unknown in {a['joint_unknown']} comparisons. Informative agreement focuses on substantive non-metadata fields so shared missingness does not dominate.")
         st.warning("Independent manual coding could not be verified. All return-status, repeat-pattern and return-driver labels were Unknown in this sample. Positive repeat detection remains untested.")
     elif v=="Golden Set":
@@ -722,6 +727,7 @@ def validation():
         st.caption("The original classifications and disagreements are unchanged.")
 
 def evidence_log():
+    log=d.path.parents[2].joinpath("docs/PART1_EVIDENCE_LOG.md").read_text(encoding="utf8")
     views=["Audit Trail","AI Corrections"]
     v=st.radio("Evidence log",views,horizontal=True,label_visibility="collapsed") if ss.page==7 else None
     if ss.page==12:
@@ -729,10 +735,10 @@ def evidence_log():
         sources()
         st.write(d.geo)
         st.write(d.objective)
-        st.write("Historical methodology records Ollama qwen2.5:3b for mapping. Prompt digests are referenced in the historical project log but unavailable in this release. This app reads frozen tags.")
+        st.write("The earlier 101-record complaint study used Ollama qwen2.5:3b. Its model and prompt digests appear in the Evidence Log. The full 1,253-record study has separate batch provenance. Its exact model and prompt are unverified.")
         matrix()
     elif v==views[1]:
-        disagreements()
+        st.markdown("## 5. "+log.split("## 5. ",1)[1].split("## 6. ",1)[0])
     if ss.page==12:
         st.write(d.limits)
         st.write("The sample is self-selected. Complaint concentration may amplify friction. Neither records nor tags are unique customers.")
@@ -742,9 +748,9 @@ def evidence_log():
         validation_summary()
         disagreements()
         st.caption("Only approved aggregates are exposed. Small and complementary cells stay withheld. No raw text, review IDs, URLs, or reconstructed intersections are released.")
-    log=d.path.parents[2].joinpath("docs/PART1_LOG.md").read_text(encoding="utf8")
-    with st.expander("Part 1 evidence log",expanded=v=="Audit Trail"): st.markdown(log)
-    st.download_button("Download Part 1 evidence log",log,file_name="PART1_LOG.md",mime="text/markdown")
+    st.download_button("Download Part 1 evidence log",log,file_name="UC_Part1_Evidence_Log.md",mime="text/markdown")
+    if v!="AI Corrections":
+        with st.expander("Part 1 evidence log",expanded=v=="Audit Trail"): st.markdown(log)
 
 titles=pages.copy()
 titles[0]="Discovery & Opportunity Intelligence"

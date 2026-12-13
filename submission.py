@@ -28,7 +28,7 @@ fields = {expect:"Expectations", pain:"Pain points", positive:"Positive experien
 scope = f"{n:,} Active Evidence Records"
 info = audit["informative_matches"]
 base = audit["informative_fields"]
-# Documented in docs/DISCOVERY_ENGINE_EVIDENCE_LOG.md, Golden-set validation.
+# Reproduced from frozen manual and AI labels. See docs/PART1_EVIDENCE_LOG.md.
 raw = 296
 # Collection inventory from dashboard_summary.json, sources[0]. Verified in verify_part1.py.
 complaints = 201
@@ -142,11 +142,6 @@ limits = ("The snapshot does not link tags to individual reviews, sources, satis
 objective = ("The goal is another eligible completed booking within 90 days of the first completed core service in the selected month. "
              "Exclude InstaHelp, redos, warranty claims and refunded bookings. The evidence cannot measure this outcome.")
 geo = "These are Indian-market candidates. India location is unverified for some records. The historical nested subset requires India location and core-service evidence."
-corrections = [
- "Mixed sentiment remained defensible when previous positive service coexisted with current friction. A single negative reading would lose that context.",
- "Reliability was identified as an inferred expectation in adjudication. Treating it as explicit customer wording would overstate the evidence."
-]
-
 class Question(NamedTuple):
     title:str
     strength:str
@@ -197,15 +192,17 @@ def answer_for(prompt):
             return [i], []
     if re.search(r"private|phone number|address|verbatim|identif|raw review|email|quote|revenue|roi|predict|uplift",query):
         return [],[]
-    matches=[i for i,term in enumerate(["reliab","customer support|poor support|support experience","transparen|scope","quality","appointment","guidance|matching","price|value","trust","availab","default|local provider|local vendor|alternative","awareness","lasting"]) if re.search(term,query)]
-    if re.search("weak|limited evidence",query):
+    matches=[i for i,term in enumerate(["reliab|dependab","customer support|poor support|support experience","transparen|scope|clear charges","quality","appointment","guidance|matching","price|value","trust","availab","default|local provider|local vendor|local technician|alternative","awareness","lasting"]) if re.search(term,query)]
+    if re.search("weak|limited evidence|least support|little evidence|thin evidence",query):
         return [],[i for i,o in enumerate(ops) if o.strength in ("Limited","Insufficient")]
-    if "strongest" in query:
+    if re.search("strongest|best supported|most support|strongest evidence|most evidence",query):
         return [],[i for i,o in enumerate(ops) if o.strength=="Stronger directional"]
-    if re.search("contradict|counterexample|could influence",query):
+    if re.search("contradict|counterexample|counterpoint|could influence|might affect|could affect|challenge.*hypothes",query):
         return [],matches or [0,1,2,3,9]
-    if "cannot be answered" in query:
+    if re.search("cannot be answered|can.t (we )?answer|unanswered|evidence gaps|research gaps|can.t be answered",query):
         return [i for i,q in enumerate(questions) if q.strength!="Stronger directional"],[]
+    if re.search("across.*categor|differences between services|vary by service",query):
+        return [6],matches
     if "satisfied" in query and 9 in matches:
         return [5],[9]
     if query in ("support","support issues"):
@@ -215,8 +212,8 @@ def answer_for(prompt):
     for regex,ids in [
         ("across multiple|categor|segment|city|household|channel",[6]),
         ("expect",[0]),("when|trigger|timing",[1]),("off.app|whatsapp|neighbour",[4]),
-        ("separat|non.return|returners",[5]),("prevent|again|barrier|repeat|retention|motivat",[3]),
-        ("provider",[2]),("unmet|finding|pain|opportunit",[7])]:
+        ("separat|non.return|returners|who comes back",[5]),("prevent|again|barrier|repeat|retention|motivat|rebook|come back",[3]),
+        ("provider",[2]),("unmet|finding|pain|opportunit|unresolved need|friction",[7])]:
         if re.search(regex,query):
             return ids,[]
     return [],[]

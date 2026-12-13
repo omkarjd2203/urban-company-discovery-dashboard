@@ -78,6 +78,12 @@ These digests apply only to the earlier complaint workflow. They identify neithe
 
 ## 4. Manual review workflow and validation
 
+**Researcher-confirmed workflow**
+
+A human-led blind validation exercise was conducted on 20 reviews. The project researcher independently completed the manual classification questionnaire without consulting the separately frozen AI predictions. The completed manual classifications were subsequently compared against the AI classifications.
+
+The researcher confirms completing the questionnaire independently and uploading the completed manual export for comparison. The original questionnaire, completed manual export, separately frozen predictions and file chronology support this account.
+
 ### Recovered sequence · 8 December 2026, UTC
 
 | Time | Event recorded in the historical file timeline |
@@ -89,7 +95,7 @@ These digests apply only to the earlier complaint workflow. They identify neithe
 
 The manual template contained 320 blank label cells. The completed manual export and the frozen prediction file share the same 20 unique review keys and 16 classification fields. All 320 frozen AI labels match their corresponding master labels.
 
-The supplied historical reinspection reports that the questionnaire states AI predictions are hidden and that none of the 13 longer frozen AI unmet-need descriptions appeared verbatim in the HTML. This supports a **documented separate manual-review workflow**. It cannot independently certify blind annotation or rule out prior exposure to labels.
+The supplied historical reinspection reports that the questionnaire states AI predictions are hidden and that none of the 13 longer frozen AI unmet-need descriptions appeared verbatim in the HTML.
 
 ### Agreement results
 
@@ -134,7 +140,7 @@ Eight normalized differences occurred across eight separate reviews. The other 1
 
 The register accounts for two date differences, two expectation differences, two unmet-need differences, one satisfaction difference and one barrier difference. Normalization resolved 16 date-format-only differences separately.
 
-**Limits.** The audit is small and nonrepresentative, with one manual annotator. The separate workflow does not prove independence. Return status, repeat pattern and positive return drivers were jointly Unknown in every audit item. Positive repeat detection was therefore untested. Agreement does not measure population accuracy or retention prediction.
+**Limits.** One human annotator assessed a small, nonrepresentative sample of 20 reviews. Both sides recorded Unknown in 202 of 320 field comparisons (63.1%). Return status, repeat pattern and positive return drivers were jointly Unknown in every audit item. Positive repeat detection was therefore untested. Classification agreement does not measure population accuracy or retention prediction accuracy.
 
 ## 5. Three documented interpretation corrections
 

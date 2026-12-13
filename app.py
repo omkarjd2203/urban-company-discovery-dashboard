@@ -706,6 +706,12 @@ def disagreements():
     st.caption("Date differences concern metadata. Disagreements in interpretive fields may reflect ambiguity or error. The Evidence Log lists the eight retrospective recommendations.")
     st.caption("The review assessments remain provisional. The three analyst corrections are documented separately in the Evidence Log.")
 
+def blind_validation_method():
+    st.markdown("**Researcher-confirmed workflow**")
+    st.write("A human-led blind validation exercise was conducted on 20 reviews. The project researcher independently completed the manual classification questionnaire without consulting the separately frozen AI predictions. The completed manual classifications were subsequently compared against the AI classifications.")
+    st.caption("The researcher confirms completing the questionnaire independently and uploading the completed manual export for comparison. The original questionnaire, completed manual export, separately frozen predictions and file chronology support this account.")
+
+
 def validation():
     v=st.radio("Audit",["Validation Overview","Golden Set","Disagreement Analysis"],horizontal=True,label_visibility="collapsed")
     if v=="Validation Overview":
@@ -715,9 +721,10 @@ def validation():
         with right:
             st.write("Raw agreement requires identical labels. Normalization standardizes dates and compares controlled multi-label fields as unordered sets. Descriptive fields require exact matches.")
             st.write(f"Both labels were Unknown in {a['joint_unknown']} comparisons. Informative agreement focuses on substantive non-metadata fields so shared missingness does not dominate.")
-        st.warning("The separate manual-review workflow is documented. Blind annotation was not independently certified. All return-status, repeat-pattern and return-driver labels were Unknown in this sample. Positive repeat detection remains untested.")
+        blind_validation_method()
+        st.warning("One human annotator assessed 20 reviews. Both sides recorded Unknown in 202 of 320 comparisons (63.1%), including every return-status, repeat-pattern and return-driver label. Positive repeat detection remains untested. Classification agreement does not measure retention prediction accuracy.")
     elif v=="Golden Set":
-        st.write(f"{a['reviews']} manually labelled reviews × {len(a['categories'])} fields = {a['comparisons']} comparisons. Original labels remain separate and restricted.")
+        st.write(f"The project researcher classified {a['reviews']} reviews without consulting frozen AI predictions. {a['reviews']} reviews × {len(a['categories'])} fields = {a['comparisons']} comparisons. Original labels remain separate and restricted.")
         data=pd.DataFrame(a["categories"]).sort_values("agreement_pct")
         data["Matches"]=(data.agreement_pct*a["reviews"]/100).round().astype(int)
         st.dataframe(data.rename(columns={"category":"Field","agreement_pct":"Normalized agreement"}),column_config={"Normalized agreement":st.column_config.ProgressColumn(format="%.0f%%",min_value=0,max_value=100)},hide_index=True,height="content")
@@ -736,6 +743,7 @@ def evidence_log():
         st.write(d.geo)
         st.write(d.objective)
         st.write("ChatGPT classified the three supplied files across 16 fields. Its exact model version and full prompt configuration were not recovered. Codex supported implementation and verification. The Ollama digests in the Evidence Log apply only to the earlier complaint study.")
+        blind_validation_method()
         matrix()
     elif v==views[1]:
         st.markdown("## 5. "+log.split("## 5. ",1)[1].split("## 6. ",1)[0])

@@ -1,28 +1,26 @@
-﻿# UC Discovery Studio · Public research release
+# UC Discovery Studio
 
-The dashboard serves the completed 8 December 2026 study. It reads
-`outputs/reports/studio_aggregates.json` and requires no private files.
+Part 1 · AI-Powered Product Discovery & Opportunity Intelligence
+
+From this project directory, install requirements and start the local preview.
 
 ```powershell
 python -m pip install -r requirements.txt
-python -m streamlit run app.py
+python -m streamlit run app.py --server.port 8503
 ```
 
-The GitHub Pages launcher runs the same app in Stlite. The bundle contains
-fixed study totals, frozen analysis labels summarized by cohort, binned
-heatmap cells, nine analyst hypotheses and category-level agreement results.
+Open http://localhost:8503/ or visit [UC Discovery Studio](https://uc-discovery-studio.streamlit.app/).
 
-The strict subset is nested. Small and complementary cells are withheld
-across the broad and strict charts. Source is grouped as the primary complaint
-platform versus all other sources. The service, source and satisfaction
-selectors highlight independent distributions. The broad-only heatmap uses
-percentage bands. There are no row keys, raw text, review URLs, linked audit
-records, intersecting filters, or downloads.
+## Explore the research
 
-The 20-review audit measures observed agreement. Independence was unverified.
-The audit did not test positive repeat detection, and the study cannot
-estimate actual 90-day retention. Opportunity scores are provisional
-analyst assessments.
+Overview connects the research inventory, findings, evidence landscape, comparison matrix and eight discovery questions. Customer Insights opens the detailed question index. Customer Expectations & Needs, Retention Intelligence and Service & Category Analysis provide deeper analysis.
 
-Streamlit Community Cloud can use `main` and `app.py` without secrets.
-A signed-in Streamlit workspace with GitHub access is needed to deploy there.
+Opportunity Explorer presents the registry, supporting tags and relationship hypotheses. Compare Opportunities aligns two to four candidates. Evidence Explorer searches released labels. Ask AI uses deterministic retrieval. Human-AI Validation, Evidence Log and Methodology & Limitations document the research process.
+
+See the [Part 1 evidence log](docs/PART1_LOG.md).
+
+## Data and verification
+
+The runtime uses outputs/reports/studio_aggregates.json, outputs/reports/opportunity_sensitivity.csv and docs/PART1_LOG.md. Historical raw agreement and the complaint inventory are documented constants verified against the original log and collection summary. The separate collection summary is excluded from the browser package.
+
+Independent highlights do not change the active denominator. The published heatmap supports category and pain-point selection. No private rows, free-text reviews or inferred intersections are required.
